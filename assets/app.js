@@ -19,7 +19,8 @@
       const ok =
         (state.genre === 'all' || genres.includes(state.genre)) &&
         (state.year === 'all' || c.dataset.year === state.year) &&
-        (state.type === 'all' || c.dataset.type === state.type) &&
+        (state.type === 'all' ||
+          (state.type === 'pd' ? c.dataset.type === 'pd' || c.dataset.type === 'yt' : c.dataset.type === state.type)) &&
         (!state.q || c.textContent.includes(state.q));
       c.hidden = !ok;
       if (ok) shown++;
