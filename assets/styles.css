@@ -217,3 +217,5 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
 .foot__links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: var(--muted); }
 .foot__links a:hover { color: var(--ink); }
 .foot__legal { color: #6f6f80; font-size: 12px; max-width: 90ch; margin: 6px 0 0; }
+
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
