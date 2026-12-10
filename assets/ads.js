@@ -9,7 +9,10 @@
   if (!pop.enabled || !pop.html) return;
 
   var KEY = 'bnl_pop_v1';
-  var onPlayerPage = location.pathname.indexOf('/watch/') !== -1; // the site may sit under a subpath, so match anywhere
+  // The player pages are /film/<slug>.html (and a legacy /watch/ copy), and they carry
+  // data-player. Match every one of those, because a pop-under mid-film is the one
+  // failure this site cannot afford.
+  var onPlayerPage = /\/(film|watch)\//.test(location.pathname) || !!document.querySelector('[data-player]');
 
   function already() {
     try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return true; }
