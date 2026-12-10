@@ -26,9 +26,11 @@
     </a>
     <nav class="nav__links" aria-label="التنقل">
       <a href="/index.html">الرئيسية</a>
+      <a href="/genre/horror.html">رعب</a>
+      <a href="/genre/mystery.html">غموض</a>
+      <a href="/genre/crime.html">جريمة</a>
       <a href="/browse.html">تصفح</a>
       <a href="/browse.html?type=pd">أفلام كاملة</a>
-      <a href="/browse.html?shelf=arabic">رعب عربي</a>
     </nav>
     <form class="nav__search" action="/browse.html" method="get" role="search">
       <input type="search" name="q" placeholder="دوّر على فيلم" aria-label="بحث">
@@ -38,18 +40,18 @@
 <main class="browse">
   <div class="browse__head">
     <h1>تصفح</h1>
-    <p class="muted">35 فيلم — 17 منهم كامل ومتاح للمشاهدة.</p>
+    <p class="muted">48 فيلم — 30 منهم كامل ومتاح للمشاهدة.</p>
   </div>
   <div class="filters" id="filters">
     <div class="filters__group">
       <span class="filters__label">النوع</span>
       <button class="chip chip--filter is-on" data-filter="genre" data-value="all" type="button">الكل</button>
-      <button class="chip chip--filter" data-filter="genre" data-value="أكشن" type="button">أكشن</button><button class="chip chip--filter" data-filter="genre" data-value="إثارة" type="button">إثارة</button><button class="chip chip--filter" data-filter="genre" data-value="بقاء" type="button">بقاء</button><button class="chip chip--filter" data-filter="genre" data-value="تاريخى" type="button">تاريخى</button><button class="chip chip--filter" data-filter="genre" data-value="تاريخي" type="button">تاريخي</button><button class="chip chip--filter" data-filter="genre" data-value="تشويق" type="button">تشويق</button><button class="chip chip--filter" data-filter="genre" data-value="تعبيرية" type="button">تعبيرية</button><button class="chip chip--filter" data-filter="genre" data-value="جريمة" type="button">جريمة</button><button class="chip chip--filter" data-filter="genre" data-value="خيال" type="button">خيال</button><button class="chip chip--filter" data-filter="genre" data-value="خيال علمى" type="button">خيال علمى</button><button class="chip chip--filter" data-filter="genre" data-value="خيال علمي" type="button">خيال علمي</button><button class="chip chip--filter" data-filter="genre" data-value="دراما" type="button">دراما</button><button class="chip chip--filter" data-filter="genre" data-value="رعب" type="button">رعب</button><button class="chip chip--filter" data-filter="genre" data-value="رعب كوميدى" type="button">رعب كوميدى</button><button class="chip chip--filter" data-filter="genre" data-value="رومانسى" type="button">رومانسى</button><button class="chip chip--filter" data-filter="genre" data-value="صامت" type="button">صامت</button><button class="chip chip--filter" data-filter="genre" data-value="صحافة" type="button">صحافة</button><button class="chip chip--filter" data-filter="genre" data-value="غرب أمريكى" type="button">غرب أمريكى</button><button class="chip chip--filter" data-filter="genre" data-value="غموض" type="button">غموض</button><button class="chip chip--filter" data-filter="genre" data-value="فولكلور" type="button">فولكلور</button><button class="chip chip--filter" data-filter="genre" data-value="كوميديا" type="button">كوميديا</button><button class="chip chip--filter" data-filter="genre" data-value="مغامرة" type="button">مغامرة</button><button class="chip chip--filter" data-filter="genre" data-value="نجاة" type="button">نجاة</button><button class="chip chip--filter" data-filter="genre" data-value="نوار" type="button">نوار</button>
+      <button class="chip chip--filter" data-filter="genre" data-value="أكشن" type="button">أكشن</button><button class="chip chip--filter" data-filter="genre" data-value="إثارة" type="button">إثارة</button><button class="chip chip--filter" data-filter="genre" data-value="بقاء" type="button">بقاء</button><button class="chip chip--filter" data-filter="genre" data-value="تاريخى" type="button">تاريخى</button><button class="chip chip--filter" data-filter="genre" data-value="تاريخي" type="button">تاريخي</button><button class="chip chip--filter" data-filter="genre" data-value="تشويق" type="button">تشويق</button><button class="chip chip--filter" data-filter="genre" data-value="تعبيرية" type="button">تعبيرية</button><button class="chip chip--filter" data-filter="genre" data-value="جاسوسية" type="button">جاسوسية</button><button class="chip chip--filter" data-filter="genre" data-value="جريمة" type="button">جريمة</button><button class="chip chip--filter" data-filter="genre" data-value="خيال" type="button">خيال</button><button class="chip chip--filter" data-filter="genre" data-value="خيال علمى" type="button">خيال علمى</button><button class="chip chip--filter" data-filter="genre" data-value="خيال علمي" type="button">خيال علمي</button><button class="chip chip--filter" data-filter="genre" data-value="دراما" type="button">دراما</button><button class="chip chip--filter" data-filter="genre" data-value="رعب" type="button">رعب</button><button class="chip chip--filter" data-filter="genre" data-value="رعب كوميدى" type="button">رعب كوميدى</button><button class="chip chip--filter" data-filter="genre" data-value="رومانسى" type="button">رومانسى</button><button class="chip chip--filter" data-filter="genre" data-value="صامت" type="button">صامت</button><button class="chip chip--filter" data-filter="genre" data-value="صحافة" type="button">صحافة</button><button class="chip chip--filter" data-filter="genre" data-value="غرب أمريكى" type="button">غرب أمريكى</button><button class="chip chip--filter" data-filter="genre" data-value="غموض" type="button">غموض</button><button class="chip chip--filter" data-filter="genre" data-value="فانتازيا" type="button">فانتازيا</button><button class="chip chip--filter" data-filter="genre" data-value="فولكلور" type="button">فولكلور</button><button class="chip chip--filter" data-filter="genre" data-value="كوميديا" type="button">كوميديا</button><button class="chip chip--filter" data-filter="genre" data-value="مغامرة" type="button">مغامرة</button><button class="chip chip--filter" data-filter="genre" data-value="نجاة" type="button">نجاة</button><button class="chip chip--filter" data-filter="genre" data-value="نوار" type="button">نوار</button>
     </div>
     <div class="filters__group">
       <span class="filters__label">سنة</span>
       <button class="chip chip--filter is-on" data-filter="year" data-value="all" type="button">الكل</button>
-      <button class="chip chip--filter" data-filter="year" data-value="2026" type="button">2026</button><button class="chip chip--filter" data-filter="year" data-value="1968" type="button">1968</button><button class="chip chip--filter" data-filter="year" data-value="1963" type="button">1963</button><button class="chip chip--filter" data-filter="year" data-value="1962" type="button">1962</button><button class="chip chip--filter" data-filter="year" data-value="1960" type="button">1960</button><button class="chip chip--filter" data-filter="year" data-value="1959" type="button">1959</button><button class="chip chip--filter" data-filter="year" data-value="1945" type="button">1945</button><button class="chip chip--filter" data-filter="year" data-value="1941" type="button">1941</button><button class="chip chip--filter" data-filter="year" data-value="1940" type="button">1940</button><button class="chip chip--filter" data-filter="year" data-value="1926" type="button">1926</button><button class="chip chip--filter" data-filter="year" data-value="1925" type="button">1925</button><button class="chip chip--filter" data-filter="year" data-value="1924" type="button">1924</button><button class="chip chip--filter" data-filter="year" data-value="1922" type="button">1922</button><button class="chip chip--filter" data-filter="year" data-value="1920" type="button">1920</button>
+      <button class="chip chip--filter" data-filter="year" data-value="2026" type="button">2026</button><button class="chip chip--filter" data-filter="year" data-value="1968" type="button">1968</button><button class="chip chip--filter" data-filter="year" data-value="1963" type="button">1963</button><button class="chip chip--filter" data-filter="year" data-value="1962" type="button">1962</button><button class="chip chip--filter" data-filter="year" data-value="1960" type="button">1960</button><button class="chip chip--filter" data-filter="year" data-value="1959" type="button">1959</button><button class="chip chip--filter" data-filter="year" data-value="1945" type="button">1945</button><button class="chip chip--filter" data-filter="year" data-value="1941" type="button">1941</button><button class="chip chip--filter" data-filter="year" data-value="1940" type="button">1940</button><button class="chip chip--filter" data-filter="year" data-value="1929" type="button">1929</button><button class="chip chip--filter" data-filter="year" data-value="1928" type="button">1928</button><button class="chip chip--filter" data-filter="year" data-value="1927" type="button">1927</button><button class="chip chip--filter" data-filter="year" data-value="1926" type="button">1926</button><button class="chip chip--filter" data-filter="year" data-value="1925" type="button">1925</button><button class="chip chip--filter" data-filter="year" data-value="1924" type="button">1924</button><button class="chip chip--filter" data-filter="year" data-value="1923" type="button">1923</button><button class="chip chip--filter" data-filter="year" data-value="1922" type="button">1922</button><button class="chip chip--filter" data-filter="year" data-value="1920" type="button">1920</button><button class="chip chip--filter" data-filter="year" data-value="1919" type="button">1919</button><button class="chip chip--filter" data-filter="year" data-value="1917" type="button">1917</button>
     </div>
     <div class="filters__group">
       <span class="filters__label">المشاهدة</span>
@@ -64,354 +66,484 @@
   </div>
   <div class="grid" id="grid">
     
-      <a class="card" href="/film/backrooms.html" data-genres="رعب,غموض,خيال علمي" data-year="2026" data-type="modern" data-shelf="horror">
+      <a class="card" href="/film/mamsous.html" data-genres="رعب,تشويق" data-year="2026" data-type="modern" data-shelf="arabic">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/tKGhxMi50y8/hqdefault.jpg" alt="الغرفة الخلفية" loading="lazy">
+        <img class="card__img" src="/assets/posters/mamsous.jpg" alt="ممسوس" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         
         <span class="card__body">
-          <span class="card__title">الغرفة الخلفية</span>
-          <span class="card__meta">2026 · رعب · 111 د</span>
+          <span class="card__title" dir="ltr">ممسوس</span>
+          <span class="card__meta">2026 · رعب</span>
         </span>
       </a>
       <a class="card" href="/film/werwulf.html" data-genres="رعب,فولكلور" data-year="2026" data-type="modern" data-shelf="horror">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/cmjpadVj-Vk/hqdefault.jpg" alt="ويروولف" loading="lazy">
+        <img class="card__img" src="/assets/posters/werwulf.jpg" alt="Werwulf" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         
         <span class="card__body">
-          <span class="card__title">ويروولف</span>
+          <span class="card__title" dir="ltr">Werwulf</span>
           <span class="card__meta">2026 · رعب</span>
-        </span>
-      </a>
-      <a class="card" href="/film/the-vile.html" data-genres="رعب,غموض" data-year="2026" data-type="modern" data-shelf="arabic">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/TEC7mhkKY90/hqdefault.jpg" alt="الخبيث" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">الخبيث</span>
-          <span class="card__meta">2026 · رعب</span>
-        </span>
-      </a>
-      <a class="card" href="/film/mamsous.html" data-genres="رعب,تشويق" data-year="2026" data-type="modern" data-shelf="arabic">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/gHyR9V6dvQA/hqdefault.jpg" alt="ممسوس" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">ممسوس</span>
-          <span class="card__meta">2026 · رعب</span>
-        </span>
-      </a>
-      <a class="card" href="/film/jahim-al-abirin.html" data-genres="رعب,غموض,إثارة" data-year="2026" data-type="modern" data-shelf="arabic">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/dOF77m__vsk/hqdefault.jpg" alt="جحيم العابرين" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">جحيم العابرين</span>
-          <span class="card__meta">2026 · رعب</span>
-        </span>
-      </a>
-      <a class="card" href="/film/ink.html" data-genres="إثارة,غموض" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/IdIaiqvtUCw/hqdefault.jpg" alt="حبر" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">حبر</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/the-gallerist.html" data-genres="إثارة,جريمة,دراما" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/2ZW9QDB_PHA/hqdefault.jpg" alt="صاحب الجاليرى" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">صاحب الجاليرى</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/above-the-below.html" data-genres="إثارة,خيال علمى,بقاء" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/aoJnW02WBHE/hqdefault.jpg" alt="تحت وفوق" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">تحت وفوق</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/november-1963.html" data-genres="إثارة,تاريخى,دراما" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/90dpqlUykXA/hqdefault.jpg" alt="نوفمبر ١٩٦٣" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">نوفمبر ١٩٦٣</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/the-patient.html" data-genres="إثارة,جريمة" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/Zl15-YJWuqg/hqdefault.jpg" alt="المريض" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">المريض</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/killing-castro.html" data-genres="إثارة,جريمة,تاريخى" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/cal1RfsmHUI/hqdefault.jpg" alt="قتل كاسترو" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">قتل كاسترو</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/eternal-return.html" data-genres="غموض,رومانسى,خيال" data-year="2026" data-type="modern" data-shelf="mystery">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/YJF9Dh4tPjE/hqdefault.jpg" alt="العودة الأبدية" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">العودة الأبدية</span>
-          <span class="card__meta">2026 · غموض</span>
-        </span>
-      </a>
-      <a class="card" href="/film/after-this-death.html" data-genres="غموض,إثارة,دراما" data-year="2026" data-type="modern" data-shelf="mystery">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/Uvd3v47MDA8/hqdefault.jpg" alt="بعد الموت ده" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">بعد الموت ده</span>
-          <span class="card__meta">2026 · غموض</span>
-        </span>
-      </a>
-      <a class="card" href="/film/rough-draft.html" data-genres="رعب,إثارة" data-year="2026" data-type="modern" data-shelf="horror">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/ClKpAuXX99E/hqdefault.jpg" alt="مسودة" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">مسودة</span>
-          <span class="card__meta">2026 · رعب</span>
-        </span>
-      </a>
-      <a class="card" href="/film/behemoth.html" data-genres="إثارة,دراما,غموض" data-year="2026" data-type="modern" data-shelf="thriller">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/I6tMFYT9s7E/hqdefault.jpg" alt="بيهيموث" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">بيهيموث</span>
-          <span class="card__meta">2026 · إثارة</span>
-        </span>
-      </a>
-      <a class="card" href="/film/violent-night-2.html" data-genres="أكشن,رعب كوميدى" data-year="2026" data-type="modern" data-shelf="horror">
-        <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/FmM2giDwLAE/hqdefault.jpg" alt="ليلة عنيفة ٢" loading="lazy">
-        <span class="card__scrim" aria-hidden="true"></span>
-        
-        <span class="card__body">
-          <span class="card__title">ليلة عنيفة ٢</span>
-          <span class="card__meta">2026 · أكشن</span>
         </span>
       </a>
       <a class="card" href="/film/dune-part-three.html" data-genres="خيال علمى,دراما,مغامرة" data-year="2026" data-type="modern" data-shelf="big">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/NdvqHc56lE0/hqdefault.jpg" alt="كثيب: الجزء الثالث" loading="lazy">
+        <img class="card__img" src="/assets/posters/dune-part-three.jpg" alt="Dune: Part Three" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         
         <span class="card__body">
-          <span class="card__title">كثيب: الجزء الثالث</span>
+          <span class="card__title" dir="ltr">Dune: Part Three</span>
           <span class="card__meta">2026 · خيال علمى</span>
         </span>
       </a>
       <a class="card" href="/film/avengers-doomsday.html" data-genres="أكشن,خيال علمى,مغامرة" data-year="2026" data-type="modern" data-shelf="big">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://img.youtube.com/vi/iUmHyeNfcXo/hqdefault.jpg" alt="المنتقمون: يوم القيامة" loading="lazy">
+        <img class="card__img" src="/assets/posters/avengers-doomsday.jpg" alt="Avengers: Doomsday" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         
         <span class="card__body">
-          <span class="card__title">المنتقمون: يوم القيامة</span>
+          <span class="card__title" dir="ltr">Avengers: Doomsday</span>
           <span class="card__meta">2026 · أكشن</span>
         </span>
       </a>
-      <a class="card" href="/film/nosferatu-1922.html" data-genres="رعب,صامت,تعبيرية" data-year="1922" data-type="pd" data-shelf="">
+      <a class="card" href="/film/ink.html" data-genres="إثارة,غموض" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/Nosferatu1922" alt="نوسفيراتو" loading="lazy">
+        <img class="card__img" src="/assets/posters/ink.jpg" alt="Ink" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">نوسفيراتو</span>
-          <span class="card__meta">1922 · رعب · 94 د</span>
+          <span class="card__title" dir="ltr">Ink</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/cabinet-of-dr-caligari-1920.html" data-genres="رعب,صامت,تعبيرية" data-year="1920" data-type="pd" data-shelf="">
+      <a class="card" href="/film/killing-castro.html" data-genres="إثارة,جريمة,تاريخى" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari" alt="خزانة الدكتور كاليجارى" loading="lazy">
+        <img class="card__img" src="/assets/posters/killing-castro.jpg" alt="Killing Castro" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">خزانة الدكتور كاليجارى</span>
-          <span class="card__meta">1920 · رعب · 77 د</span>
+          <span class="card__title" dir="ltr">Killing Castro</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/the-phantom-of-the-opera-1925.html" data-genres="رعب,دراما,صامت" data-year="1925" data-type="pd" data-shelf="">
+      <a class="card" href="/film/rough-draft.html" data-genres="رعب,إثارة" data-year="2026" data-type="modern" data-shelf="horror">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/ThePhantomoftheOpera" alt="شبح الأوبرا" loading="lazy">
+        <img class="card__img" src="/assets/posters/rough-draft.jpg" alt="Rough Draft" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">شبح الأوبرا</span>
-          <span class="card__meta">1925 · رعب · 93 د</span>
+          <span class="card__title" dir="ltr">Rough Draft</span>
+          <span class="card__meta">2026 · رعب</span>
         </span>
       </a>
-      <a class="card" href="/film/the-general-1926.html" data-genres="كوميديا,أكشن,صامت" data-year="1926" data-type="pd" data-shelf="">
+      <a class="card" href="/film/the-vile.html" data-genres="رعب,غموض" data-year="2026" data-type="modern" data-shelf="arabic">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/TheGeneral1926" alt="الجنرال" loading="lazy">
+        <img class="card__img" src="/assets/posters/the-vile.jpg" alt="The Vile" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">الجنرال</span>
-          <span class="card__meta">1926 · كوميديا · 79 د</span>
+          <span class="card__title" dir="ltr">The Vile</span>
+          <span class="card__meta">2026 · رعب</span>
         </span>
       </a>
-      <a class="card" href="/film/sherlock-jr-1924.html" data-genres="كوميديا,صامت" data-year="1924" data-type="pd" data-shelf="">
+      <a class="card" href="/film/the-gallerist.html" data-genres="إثارة,جريمة,دراما" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/sherlockjr1924_201909" alt="شيرلوك جونيور" loading="lazy">
+        <img class="card__img" src="/assets/posters/the-gallerist.jpg" alt="The Gallerist" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">شيرلوك جونيور</span>
-          <span class="card__meta">1924 · كوميديا · 45 د</span>
+          <span class="card__title" dir="ltr">The Gallerist</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/battleship-potemkin-1925.html" data-genres="دراما,تاريخي,صامت" data-year="1925" data-type="pd" data-shelf="">
+      <a class="card" href="/film/above-the-below.html" data-genres="إثارة,خيال علمى,بقاء" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/BattleshipPotemkin" alt="المدمرة بوتيمكين" loading="lazy">
+        <img class="card__img" src="/assets/posters/above-the-below.jpg" alt="Above the Below" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">المدمرة بوتيمكين</span>
-          <span class="card__meta">1925 · دراما · 73 د</span>
+          <span class="card__title" dir="ltr">Above the Below</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/the-gold-rush-1925.html" data-genres="كوميديا,مغامرة,صامت" data-year="1925" data-type="pd" data-shelf="">
+      <a class="card" href="/film/november-1963.html" data-genres="إثارة,تاريخى,دراما" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/the-gold-rush-film-1925" alt="حمى الذهب" loading="lazy">
+        <img class="card__img" src="/assets/posters/november-1963.jpg" alt="November 1963" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">حمى الذهب</span>
-          <span class="card__meta">1925 · كوميديا · 87 د</span>
+          <span class="card__title" dir="ltr">November 1963</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/his-girl-friday-1940.html" data-genres="كوميديا,صحافة" data-year="1940" data-type="pd" data-shelf="">
+      <a class="card" href="/film/the-patient.html" data-genres="إثارة,جريمة" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/his_girl_friday" alt="مخطوبة يوم الجمعة" loading="lazy">
+        <img class="card__img" src="/assets/posters/the-patient.jpg" alt="The Patient" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">مخطوبة يوم الجمعة</span>
-          <span class="card__meta">1940 · كوميديا · 92 د</span>
+          <span class="card__title" dir="ltr">The Patient</span>
+          <span class="card__meta">2026 · إثارة</span>
         </span>
       </a>
-      <a class="card" href="/film/meet-john-doe-1941.html" data-genres="دراما,كوميديا" data-year="1941" data-type="pd" data-shelf="">
+      <a class="card" href="/film/eternal-return.html" data-genres="غموض,رومانسى,خيال" data-year="2026" data-type="modern" data-shelf="mystery">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/meet_john_doe" alt="قابلوا جون دو" loading="lazy">
+        <img class="card__img" src="/assets/posters/eternal-return.jpg" alt="Eternal Return" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">قابلوا جون دو</span>
-          <span class="card__meta">1941 · دراما · 122 د</span>
+          <span class="card__title" dir="ltr">Eternal Return</span>
+          <span class="card__meta">2026 · غموض</span>
         </span>
       </a>
-      <a class="card" href="/film/scarlet-street-1945.html" data-genres="جريمة,دراما,نوار" data-year="1945" data-type="pd" data-shelf="">
+      <a class="card" href="/film/after-this-death.html" data-genres="غموض,إثارة,دراما" data-year="2026" data-type="modern" data-shelf="mystery">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/ScarletStreet" alt="الشارع القرمزى" loading="lazy">
+        <img class="card__img" src="/assets/posters/after-this-death.jpg" alt="After This Death" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
-        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        
         <span class="card__body">
-          <span class="card__title">الشارع القرمزى</span>
-          <span class="card__meta">1945 · جريمة · 103 د</span>
+          <span class="card__title" dir="ltr">After This Death</span>
+          <span class="card__meta">2026 · غموض</span>
         </span>
       </a>
-      <a class="card" href="/film/detour-1945.html" data-genres="جريمة,نوار,دراما" data-year="1945" data-type="pd" data-shelf="">
+      <a class="card" href="/film/behemoth.html" data-genres="إثارة,دراما,غموض" data-year="2026" data-type="modern" data-shelf="thriller">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/Detour_66" alt="طريق ملتوٍ" loading="lazy">
+        <img class="card__img" src="/assets/posters/behemoth.jpg" alt="Behemoth!" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Behemoth!</span>
+          <span class="card__meta">2026 · إثارة</span>
+        </span>
+      </a>
+      <a class="card" href="/film/jahim-al-abirin.html" data-genres="رعب,غموض,إثارة" data-year="2026" data-type="modern" data-shelf="arabic">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="/assets/posters/jahim-al-abirin.jpg" alt="جحيم العابرين" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        
+        <span class="card__body">
+          <span class="card__title" dir="ltr">جحيم العابرين</span>
+          <span class="card__meta">2026 · رعب</span>
+        </span>
+      </a>
+      <a class="card" href="/film/violent-night-2.html" data-genres="أكشن,رعب كوميدى" data-year="2026" data-type="modern" data-shelf="horror">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="/assets/posters/violent-night-2.jpg" alt="Violent Night 2" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Violent Night 2</span>
+          <span class="card__meta">2026 · أكشن</span>
+        </span>
+      </a>
+      <a class="card" href="/film/backrooms.html" data-genres="رعب,غموض,خيال علمي" data-year="2026" data-type="modern" data-shelf="horror">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="/assets/posters/backrooms.jpg" alt="Backrooms" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Backrooms</span>
+          <span class="card__meta">2026 · رعب · 111 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/night-of-the-living-dead-1968.html" data-genres="رعب,نجاة" data-year="1968" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/Night.Of.The.Living.Dead_1080p" alt="Night of the Living Dead" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">طريق ملتوٍ</span>
-          <span class="card__meta">1945 · جريمة · 68 د</span>
+          <span class="card__title" dir="ltr">Night of the Living Dead</span>
+          <span class="card__meta">1968 · رعب · 96 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/mclintock-1963.html" data-genres="كوميديا,غرب أمريكى" data-year="1963" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/mclintok_widescreen" alt="McLintock!" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">McLintock!</span>
+          <span class="card__meta">1963 · كوميديا · 127 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/carnival-of-souls-1962.html" data-genres="رعب,غموض" data-year="1962" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/carnival-of-souls-1962_202312" alt="Carnival of Souls" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Carnival of Souls</span>
+          <span class="card__meta">1962 · رعب · 82 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/little-shop-of-horrors-1960.html" data-genres="كوميديا,رعب" data-year="1960" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/TheLittleShopOfHorrors" alt="The Little Shop of Horrors" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Little Shop of Horrors</span>
+          <span class="card__meta">1960 · كوميديا · 72 د</span>
         </span>
       </a>
       <a class="card" href="/film/house-on-haunted-hill-1959.html" data-genres="رعب,غموض" data-year="1959" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/house_on_haunted_hill_ipod" alt="بيت على تل مسكون" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/house_on_haunted_hill_ipod" alt="House on Haunted Hill" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">بيت على تل مسكون</span>
+          <span class="card__title" dir="ltr">House on Haunted Hill</span>
           <span class="card__meta">1959 · رعب · 75 د</span>
         </span>
       </a>
       <a class="card" href="/film/plan-9-from-outer-space-1959.html" data-genres="خيال علمي,رعب" data-year="1959" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/plan-9-from-outer-space_202009" alt="خطة ٩ من الفضاء" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/plan-9-from-outer-space_202009" alt="Plan 9 from Outer Space" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">خطة ٩ من الفضاء</span>
+          <span class="card__title" dir="ltr">Plan 9 from Outer Space</span>
           <span class="card__meta">1959 · خيال علمي · 79 د</span>
         </span>
       </a>
-      <a class="card" href="/film/little-shop-of-horrors-1960.html" data-genres="كوميديا,رعب" data-year="1960" data-type="pd" data-shelf="">
+      <a class="card" href="/film/scarlet-street-1945.html" data-genres="جريمة,دراما,نوار" data-year="1945" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/TheLittleShopOfHorrors" alt="دكان الرعب الصغير" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/ScarletStreet" alt="Scarlet Street" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">دكان الرعب الصغير</span>
-          <span class="card__meta">1960 · كوميديا · 72 د</span>
+          <span class="card__title" dir="ltr">Scarlet Street</span>
+          <span class="card__meta">1945 · جريمة · 103 د</span>
         </span>
       </a>
-      <a class="card" href="/film/carnival-of-souls-1962.html" data-genres="رعب,غموض" data-year="1962" data-type="pd" data-shelf="">
+      <a class="card" href="/film/detour-1945.html" data-genres="جريمة,نوار,دراما" data-year="1945" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/CarnivalOfSouls1962" alt="كرنفال الأرواح" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/Detour_66" alt="Detour" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">كرنفال الأرواح</span>
-          <span class="card__meta">1962 · رعب · 82 د</span>
+          <span class="card__title" dir="ltr">Detour</span>
+          <span class="card__meta">1945 · جريمة · 68 د</span>
         </span>
       </a>
-      <a class="card" href="/film/mclintock-1963.html" data-genres="كوميديا,غرب أمريكى" data-year="1963" data-type="pd" data-shelf="">
+      <a class="card" href="/film/meet-john-doe-1941.html" data-genres="دراما,كوميديا" data-year="1941" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/mclintok_widescreen" alt="ماكلينتوك" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/meet_john_doe" alt="Meet John Doe" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">ماكلينتوك</span>
-          <span class="card__meta">1963 · كوميديا · 127 د</span>
+          <span class="card__title" dir="ltr">Meet John Doe</span>
+          <span class="card__meta">1941 · دراما · 122 د</span>
         </span>
       </a>
-      <a class="card" href="/film/night-of-the-living-dead-1968.html" data-genres="رعب,نجاة" data-year="1968" data-type="pd" data-shelf="">
+      <a class="card" href="/film/his-girl-friday-1940.html" data-genres="كوميديا,صحافة" data-year="1940" data-type="pd" data-shelf="">
         <span class="card__rank">1</span>
-        <img class="card__img" src="https://archive.org/services/img/Night.Of.The.Living.Dead_1080p" alt="ليلة الموتى الأحياء" loading="lazy">
+        <img class="card__img" src="https://archive.org/services/img/his_girl_friday" alt="His Girl Friday" loading="lazy">
         <span class="card__scrim" aria-hidden="true"></span>
         <span class="card__badge card__badge--free">كامل ومجانًا</span>
         <span class="card__body">
-          <span class="card__title">ليلة الموتى الأحياء</span>
-          <span class="card__meta">1968 · رعب · 96 د</span>
+          <span class="card__title" dir="ltr">His Girl Friday</span>
+          <span class="card__meta">1940 · كوميديا · 92 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/der-hund-von-baskerville-1929.html" data-genres="غموض,جريمة,صامت" data-year="1929" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/der.-hund.-von.-baskerville.-1929" alt="Der Hund von Baskerville" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Der Hund von Baskerville</span>
+          <span class="card__meta">1929 · غموض · 65 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-locked-door-1929.html" data-genres="غموض,جريمة,دراما" data-year="1929" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/TheLockedDoor1929" alt="The Locked Door" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Locked Door</span>
+          <span class="card__meta">1929 · غموض · 73 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/bulldog-drummond-1929.html" data-genres="غموض,جريمة,مغامرة" data-year="1929" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/bulldog-drummond_1929_202506" alt="Bulldog Drummond" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Bulldog Drummond</span>
+          <span class="card__meta">1929 · غموض · 89 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-thirteenth-chair-1929.html" data-genres="غموض,جريمة" data-year="1929" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-thirteenth-chair_1929_202506" alt="The Thirteenth Chair" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Thirteenth Chair</span>
+          <span class="card__meta">1929 · غموض · 72 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-docks-of-new-york-1928.html" data-genres="جريمة,دراما,صامت" data-year="1928" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-docks-of-new-york_202506" alt="The Docks of New York" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Docks of New York</span>
+          <span class="card__meta">1928 · جريمة · 75 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/underworld-1927.html" data-genres="جريمة,غموض,صامت" data-year="1927" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/underworld_202108" alt="Underworld" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Underworld</span>
+          <span class="card__meta">1927 · جريمة · 81 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-general-1926.html" data-genres="كوميديا,أكشن,صامت" data-year="1926" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/TheGeneral1926" alt="The General" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The General</span>
+          <span class="card__meta">1926 · كوميديا · 79 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-phantom-of-the-opera-1925.html" data-genres="رعب,دراما,صامت" data-year="1925" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/ThePhantomoftheOpera" alt="The Phantom of the Opera" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Phantom of the Opera</span>
+          <span class="card__meta">1925 · رعب · 93 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/battleship-potemkin-1925.html" data-genres="دراما,تاريخي,صامت" data-year="1925" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/BattleshipPotemkin" alt="Броненосец Потёмкин" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Броненосец Потёмкин</span>
+          <span class="card__meta">1925 · دراما · 73 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-gold-rush-1925.html" data-genres="كوميديا,مغامرة,صامت" data-year="1925" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-gold-rush-film-1925" alt="The Gold Rush" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Gold Rush</span>
+          <span class="card__meta">1925 · كوميديا · 87 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-monster-1925.html" data-genres="رعب,غموض,صامت" data-year="1925" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/TheMonster1925" alt="The Monster" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Monster</span>
+          <span class="card__meta">1925 · رعب · 95 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/sherlock-jr-1924.html" data-genres="كوميديا,صامت" data-year="1924" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/sherlockjr1924_201909" alt="Sherlock Jr." loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Sherlock Jr.</span>
+          <span class="card__meta">1924 · كوميديا · 45 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-hands-of-orlac-1928.html" data-genres="رعب,غموض,صامت" data-year="1924" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-hands-of-orlac_1928" alt="Orlacs Hände" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Orlacs Hände</span>
+          <span class="card__meta">1924 · رعب · 155 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/waxworks-1924.html" data-genres="رعب,فانتازيا,صامت" data-year="1924" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/waxworks_1929" alt="Das Wachsfigurenkabinett" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Das Wachsfigurenkabinett</span>
+          <span class="card__meta">1924 · رعب · 103 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-hunchback-of-notre-dame-1923.html" data-genres="رعب,دراما,صامت" data-year="1923" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the.-hunchback.of.-notre.-dame.-1923" alt="The Hunchback of Notre Dame" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Hunchback of Notre Dame</span>
+          <span class="card__meta">1923 · رعب · 100 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/nosferatu-1922.html" data-genres="رعب,صامت,تعبيرية" data-year="1922" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/Nosferatu1922" alt="Nosferatu, eine Symphonie des Grauens" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Nosferatu, eine Symphonie des Grauens</span>
+          <span class="card__meta">1922 · رعب · 94 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/cabinet-of-dr-caligari-1920.html" data-genres="رعب,صامت,تعبيرية" data-year="1920" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari" alt="Das Cabinet des Dr. Caligari" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Das Cabinet des Dr. Caligari</span>
+          <span class="card__meta">1920 · رعب · 77 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/dr-jekyll-and-mr-hyde-1920.html" data-genres="رعب,غموض,صامت" data-year="1920" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/DrJekyllandMrHyde" alt="Dr. Jekyll and Mr. Hyde" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">Dr. Jekyll and Mr. Hyde</span>
+          <span class="card__meta">1920 · رعب · 81 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-dragon-painter-1919.html" data-genres="دراما,غموض,صامت" data-year="1919" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-dragon-painter-1919" alt="The Dragon Painter" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Dragon Painter</span>
+          <span class="card__meta">1919 · دراما · 59 د</span>
+        </span>
+      </a>
+      <a class="card" href="/film/the-secret-game-1917.html" data-genres="غموض,جاسوسية,صامت" data-year="1917" data-type="pd" data-shelf="">
+        <span class="card__rank">1</span>
+        <img class="card__img" src="https://archive.org/services/img/the-secret-game-1917" alt="The Secret Game" loading="lazy">
+        <span class="card__scrim" aria-hidden="true"></span>
+        <span class="card__badge card__badge--free">كامل ومجانًا</span>
+        <span class="card__body">
+          <span class="card__title" dir="ltr">The Secret Game</span>
+          <span class="card__meta">1917 · غموض · 67 د</span>
         </span>
       </a>
   </div>
@@ -426,7 +558,9 @@
       <p>ريفوهات رعب وتشويق · وأفلام كاملة</p>
     </div>
     <nav class="foot__links" aria-label="روابط">
-      <a href="/about.html">عن الموقع</a>
+      <a href="/genre/horror.html">رعب</a>
+      <a href="/genre/mystery.html">غموض</a>
+      <a href="/genre/crime.html">جريمة</a>
       <a href="/browse.html">كل الأفلام</a>
       <a href="/privacy.html">الخصوصية والكوكيز</a>
       <a href="/terms.html">الشروط</a>

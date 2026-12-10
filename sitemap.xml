@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://baadnoselleil.onrender.com/index.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/browse.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/genre/horror.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/genre/mystery.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/genre/crime.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/about.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/privacy.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/terms.html</loc></url>
@@ -41,6 +44,19 @@
   <url><loc>https://baadnoselleil.onrender.com/film/carnival-of-souls-1962.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/film/mclintock-1963.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/film/night-of-the-living-dead-1968.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/der-hund-von-baskerville-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/dr-jekyll-and-mr-hyde-1920.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-monster-1925.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-hands-of-orlac-1928.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-docks-of-new-york-1928.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-secret-game-1917.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/waxworks-1924.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-hunchback-of-notre-dame-1923.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-locked-door-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-dragon-painter-1919.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/bulldog-drummond-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/the-thirteenth-chair-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/film/underworld-1927.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/watch/nosferatu-1922.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/watch/cabinet-of-dr-caligari-1920.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/watch/the-phantom-of-the-opera-1925.html</loc></url>
@@ -58,4 +74,17 @@
   <url><loc>https://baadnoselleil.onrender.com/watch/carnival-of-souls-1962.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/watch/mclintock-1963.html</loc></url>
   <url><loc>https://baadnoselleil.onrender.com/watch/night-of-the-living-dead-1968.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/der-hund-von-baskerville-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/dr-jekyll-and-mr-hyde-1920.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-monster-1925.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-hands-of-orlac-1928.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-docks-of-new-york-1928.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-secret-game-1917.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/waxworks-1924.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-hunchback-of-notre-dame-1923.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-locked-door-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-dragon-painter-1919.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/bulldog-drummond-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/the-thirteenth-chair-1929.html</loc></url>
+  <url><loc>https://baadnoselleil.onrender.com/watch/underworld-1927.html</loc></url>
 </urlset>
