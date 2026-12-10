@@ -222,3 +222,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
 .foot__legal { color: #6f6f80; font-size: 12px; max-width: 90ch; margin: 6px 0 0; }
 
 .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+
+/* Scroll depth: reveal is JS-gated, so no-JS and reduced-motion keep everything visible */
+.has-motion .card { opacity: 0; }
+.has-motion .card .card__img { transform: translate3d(0, 16px, 0) scale(1.05); }
+.has-motion .card { transition: opacity 0.5s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.has-motion .card .card__img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
+.has-motion .card.is-in { opacity: 1; }
+.has-motion .card.is-in .card__img { transform: translate3d(0, 0, 0) scale(1); }
+.hero__bg { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .card, .has-motion .card .card__img { opacity: 1; transform: none; transition: none; }
+  .hero__bg, .hero__body { transform: none !important; opacity: 1 !important; }
+}
