@@ -243,3 +243,22 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
   .has-motion .card { opacity: 1; transform: none; transition: none; }
   .hero__bg, .hero__body { transform: none !important; opacity: 1 !important; }
 }
+
+/* ============ single-item feature row ============ */
+.feature {
+  display: flex; gap: clamp(16px, 2.4vw, 26px); align-items: flex-start;
+  margin: 0 var(--pad); padding: clamp(14px, 2vw, 20px);
+  background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: calc(var(--radius) + 4px); text-decoration: none; color: inherit;
+}
+.feature__poster { flex: 0 0 auto; width: clamp(132px, 15vw, 190px); aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden; }
+.feature__poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feature__body { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.feature__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.1; }
+.feature__meta { color: var(--muted); font-size: 13px; }
+.feature__hook { color: var(--ink); opacity: 0.86; font-size: clamp(14px, 1.4vw, 16px); line-height: 1.6; max-width: 54ch; }
+.feature__cta { align-self: flex-start; margin-top: 6px; }
+
+/* the track fades where it is cut, so a half card reads as "there is more" rather than sliced */
+.row__track { -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 34px), transparent 100%);
+              mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 34px), transparent 100%); }
