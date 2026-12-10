@@ -5,7 +5,14 @@
   var root = document.documentElement;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  // A card inside a horizontal shelf is often off-screen sideways, so a vertical
+  // IntersectionObserver never marks it and it stays at opacity 0: the row then
+  // reads as a strip of empty boxes. Shelves reveal immediately; only the grids
+  // below the fold are gated on scroll.
+  var inTrack = function (c) { return !!c.closest('.row__track'); };
+  allCards.filter(inTrack).forEach(function (c) { c.classList.add('is-in'); });
+  var cards = allCards.filter(function (c) { return !inTrack(c); });
   var groups = Array.prototype.slice.call(document.querySelectorAll('.row__track, #grid'));
 
   if ('IntersectionObserver' in window && cards.length) {
