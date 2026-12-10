@@ -9,7 +9,7 @@
   if (!pop.enabled || !pop.html) return;
 
   var KEY = 'bnl_pop_v1';
-  var onPlayerPage = location.pathname.indexOf('/watch/') === 0;
+  var onPlayerPage = location.pathname.indexOf('/watch/') !== -1; // the site may sit under a subpath, so match anywhere
 
   function already() {
     try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return true; }

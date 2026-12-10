@@ -150,6 +150,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
 .ad--inline { min-height: 96px; }
 .ad--inarticle { min-height: 250px; margin-inline: 0; }
 .ad--sidebar { display: none; }
+.ad iframe { max-width: 100%; border: 0; }
+.ad__tag + script + iframe, .ad iframe { max-width: 100%; }
+
 
 /* ============ title page ============ */
 .title-hero { position: relative; min-height: 62vh; display: flex; align-items: flex-end; overflow: hidden; }
