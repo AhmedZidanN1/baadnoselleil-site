@@ -447,3 +447,18 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
   .nav__search { order: 2; }
   .nav__search input { width: 150px; }
 }
+
+/* ============ hero bleed + nav legibility ============ */
+/* The film hero must reach the top edge with the artwork cropped, never letterboxed:
+   a page that opens on a seam looks broken before anyone reads a word. */
+.title-hero { background: #08080b; }
+.title-hero__bg { object-position: center 30%; transform: scale(1.03); transform-origin: center top; }
+
+/* On a phone the link strip sits over whatever the hero shows, so it gets its own
+   backing and a brighter colour instead of trusting the image behind it. */
+@media (max-width: 859px) {
+  .nav { background: rgba(8, 8, 11, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .nav__links { color: #d9d9e3; }
+  .nav__links a { color: #d9d9e3; }
+  .nav__links a:active, .nav__links a:hover { color: #fff; }
+}
