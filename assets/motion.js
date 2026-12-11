@@ -1,10 +1,57 @@
-// Scroll motion, built to the Motionsites scroll/craft rules and the Scrolltide house style:
-// one scroll moment (the hero), everything else quiet; transforms and opacity only;
-// passive scroll + rAF with lerp smoothing and a snap; reveal gated on JS.
+// Scroll motion for بعد نص الليل.
+// Three jobs: a genre loading veil and cursor, a staggered reveal, and 3D depth on
+// every poster that follows the scroll. Transforms and opacity only, passive scroll,
+// one rAF loop that sleeps when the page is still, and nothing at all under
+// prefers-reduced-motion.
 (function () {
   var root = document.documentElement;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('js');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  // ---------- loading veil ----------
+  // The first frame should already feel like the genre: black, grain, a red line filling.
+  var veil = document.createElement('div');
+  veil.className = 'veil';
+  veil.setAttribute('aria-hidden', 'true');
+  veil.innerHTML = '<span class="veil__mark">بعد نص الليل</span><span class="veil__bar"><i></i></span>';
+  if (document.body) document.body.appendChild(veil);
+  var veilGone = false;
+  function dropVeil() {
+    if (veilGone) return;
+    veilGone = true;
+    veil.classList.add('is-done');
+    setTimeout(function () { if (veil.parentNode) veil.parentNode.removeChild(veil); }, 1000);
+  }
+  if (document.readyState === 'complete') setTimeout(dropVeil, 220);
+  else window.addEventListener('load', function () { setTimeout(dropVeil, 220); });
+  setTimeout(dropVeil, 3200); // a slow image must never trap the page
+
+  // ---------- cursor ----------
+  // A thin ring with a red core; it swells over anything clickable. Pointer devices only.
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    var ring = document.createElement('div');
+    ring.className = 'cursor';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span class="cursor__dot"></span>';
+    document.body.appendChild(ring);
+    root.classList.add('has-cursor');
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2, tx = cx, ty = cy, cursorOn = false;
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!cursorOn) { cursorOn = true; ring.classList.add('is-on'); }
+      var hit = e.target.closest && e.target.closest('a, button, .card, input, select, .chip');
+      ring.classList.toggle('is-hot', !!hit);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { ring.classList.remove('is-on'); });
+    (function follow() {
+      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+      ring.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      requestAnimationFrame(follow);
+    })();
+  }
+
+  // ---------- reveal ----------
   var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   // A card inside a horizontal shelf is often off-screen sideways, so a vertical
   // IntersectionObserver never marks it and it stays at opacity 0: the row then
@@ -17,7 +64,6 @@
 
   if ('IntersectionObserver' in window && cards.length) {
     root.classList.add('has-motion');
-    // stagger per group: 100ms steps, capped so a long row never waits seconds
     groups.forEach(function (g) {
       Array.prototype.forEach.call(g.querySelectorAll('.card'), function (c, i) {
         c.style.setProperty('--d', Math.min(i, 5) * 100 + 'ms');
@@ -29,45 +75,121 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
     cards.forEach(function (c) { io.observe(c); });
-    // safety: if the observer never fires, show everything anyway
     setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2600);
   }
 
+  // Section heads build in as they arrive: the rule under the title wipes open.
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.row__head, .section-head, .hero__body'));
+  if ('IntersectionObserver' in window && heads.length) {
+    var hio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); hio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    heads.forEach(function (h) { hio.observe(h); });
+  }
+
+  if (reduce) return;
+
+  // ---------- scroll-driven depth ----------
   var hero = document.querySelector('.hero');
   var bg = document.querySelector('.hero__bg');
   var body = document.querySelector('.hero__body');
-  if (!hero || !bg) return;
+  var heroTitle = document.querySelector('.hero__title');
 
-  var heroH = hero.offsetHeight || 1;
-  var target = 0, current = 0, ticking = false, rafId = null;
-  window.addEventListener('resize', function () { heroH = hero.offsetHeight || 1; }, { passive: true });
+  var posters = Array.prototype.slice.call(document.querySelectorAll('.card__img'));
+  var tracks = Array.prototype.slice.call(document.querySelectorAll('.row__track'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
 
-  function render() {
-    var p = Math.min(1, Math.max(0, current / heroH));
-    bg.style.transform = 'translate3d(0,' + (p * 14).toFixed(2) + '%,0) scale(' + (1 + p * 0.07).toFixed(3) + ')';
-    if (body) body.style.opacity = String(Math.max(0, 1 - p * 1.1));
-  }
+  var vh = window.innerHeight, vw = window.innerWidth;
+  var heroH = hero ? (hero.offsetHeight || 1) : 1;
+  window.addEventListener('resize', function () {
+    vh = window.innerHeight; vw = window.innerWidth;
+    heroH = hero ? (hero.offsetHeight || 1) : 1;
+  }, { passive: true });
 
-  function settle() {
-    var delta = target - current;
-    current += delta * 0.14;                      // lerp 0.14
-    if (Math.abs(delta) < 0.08) { current = target; render(); rafId = null; return; }
-    render();
-    rafId = requestAnimationFrame(settle);
-  }
+  var lastY = window.scrollY, rafId = null, idle = null;
 
-  function onScroll() {
-    target = window.scrollY;
-    if (target > heroH * 1.3) { current = target; return; }
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        if (rafId === null) rafId = requestAnimationFrame(settle);
-      });
+  function paint() {
+    var y = window.scrollY;
+    var docH = document.documentElement.scrollHeight - vh;
+    root.style.setProperty('--sp', (docH > 0 ? Math.min(1, y / docH) : 0).toFixed(4));
+
+    // hero: the poster drifts, grows and tilts away as the page starts moving
+    if (hero && bg) {
+      var p = Math.min(1, Math.max(0, y / heroH));
+      bg.style.transform = 'translate3d(0,' + (p * 14).toFixed(2) + '%,0) scale(' + (1 + p * 0.07).toFixed(3) + ') rotateX(' + (p * 4).toFixed(2) + 'deg)';
+      if (body) body.style.opacity = String(Math.max(0, 1 - p * 1.1));
+      if (heroTitle) heroTitle.style.transform = 'translate3d(0,' + (p * -30).toFixed(1) + 'px,0)';
     }
+
+    // rows: each shelf is a 3D plane that swings toward the viewer as it comes up
+    rows.forEach(function (r) {
+      var rect = r.getBoundingClientRect();
+      if (rect.bottom < -140 || rect.top > vh + 140) return;
+      var mid = rect.top + rect.height / 2;
+      var t = (mid - vh / 2) / (vh / 2);              // -1 above, +1 below
+      var clamp = Math.max(-1, Math.min(1, t));
+      r.style.setProperty('--row-rx', (clamp * 5).toFixed(2) + 'deg');
+      r.style.setProperty('--row-z', (-Math.abs(clamp) * 26).toFixed(1) + 'px');
+    });
+
+    // posters: depth follows where the card sits against the middle of the screen.
+    // Inside a shelf the swing is sideways (the row reads as a rack you walk past);
+    // in a grid it is vertical (the wall tips up as you scroll into it).
+    for (var i = 0; i < posters.length; i++) {
+      var el = posters[i];
+      var rc = el.getBoundingClientRect();
+      if (rc.bottom < -120 || rc.top > vh + 120) continue;
+      var card = el.parentNode;
+      if (!card) continue;
+      var inShelf = !!el.closest('.row__track');
+      if (inShelf) {
+        var dx = (rc.left + rc.width / 2) - vw / 2;
+        var k = Math.max(-1, Math.min(1, dx / (vw * 0.75)));
+        card.style.setProperty('--ry', (k * 14).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--z', (-Math.abs(k) * 55).toFixed(1) + 'px');
+      } else {
+        var dy = (rc.top + rc.height / 2) - vh / 2;
+        var v = Math.max(-1, Math.min(1, dy / (vh * 0.9)));
+        card.style.setProperty('--rx', (v * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (v * -4).toFixed(2) + 'deg');
+        card.style.setProperty('--z', (-Math.abs(v) * 40).toFixed(1) + 'px');
+      }
+    }
+    rafId = null;
   }
 
-  render();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  function schedule() {
+    if (rafId === null) rafId = requestAnimationFrame(paint);
+  }
+
+  window.addEventListener('scroll', function () {
+    root.classList.add('is-scrolling');
+    if (idle) clearTimeout(idle);
+    idle = setTimeout(function () { root.classList.remove('is-scrolling'); }, 160);
+    schedule();
+  }, { passive: true });
+
+  // a shelf can also be dragged sideways with a trackpad: repaint on horizontal scroll too
+  tracks.forEach(function (t) {
+    t.addEventListener('scroll', function () {
+      root.classList.add('is-scrolling');
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(function () { root.classList.remove('is-scrolling'); }, 160);
+      schedule();
+    }, { passive: true });
+  });
+
+  // nav tightens once the page has moved off the top
+  var nav = document.getElementById('nav');
+  if (nav) {
+    var onNav = function () { nav.classList.toggle('is-stuck', window.scrollY > 40); };
+    window.addEventListener('scroll', onNav, { passive: true });
+    onNav();
+  }
+
+  paint();
+  lastY = window.scrollY;
 })();
