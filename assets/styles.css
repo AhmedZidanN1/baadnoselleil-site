@@ -430,3 +430,20 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
   .hero__cta, .btn--primary, html.js .row__head.is-in::after { animation: none !important; }
   .card::after { display: none; }
 }
+
+/* ============ phone navigation ============ */
+/* Below 860px the link row used to be hidden with no menu behind it, which left a phone
+   visitor with no way past the home page. It now becomes a scrollable strip under the
+   brand, so every section is one thumb away without a hamburger. */
+@media (max-width: 859px) {
+  .nav__inner { flex-wrap: wrap; row-gap: 8px; }
+  .nav__links {
+    display: flex; order: 3; width: 100%; overflow-x: auto; gap: 16px;
+    font-size: 13px; padding: 2px 0 6px; white-space: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a { padding: 2px 0; }
+  .nav__search { order: 2; }
+  .nav__search input { width: 150px; }
+}
