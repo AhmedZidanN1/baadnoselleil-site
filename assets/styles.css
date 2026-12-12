@@ -419,7 +419,9 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
 }
 
 /* the primary button gets a slow red heartbeat, never a flash */
-.hero__cta, .btn--primary { animation: heartBeat 3.6s ease-in-out infinite; }
+/* the pulse belongs to the button only: on the flex row it painted a glowing rectangle
+   beside the button, which read as an empty second button on every film page */
+.btn--primary { animation: heartBeat 3.6s ease-in-out infinite; }
 @keyframes heartBeat {
   0%, 100% { box-shadow: 0 0 0 rgba(255, 43, 43, 0); }
   50% { box-shadow: 0 0 22px rgba(255, 43, 43, .35); }
@@ -427,7 +429,7 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
 
 @media (prefers-reduced-motion: reduce) {
   body::after, .grain, .brand__mark, .hero__title,
-  .hero__cta, .btn--primary, html.js .row__head.is-in::after { animation: none !important; }
+  .btn--primary, html.js .row__head.is-in::after { animation: none !important; }
   .card::after { display: none; }
 }
 
