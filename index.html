@@ -25,7 +25,7 @@ html{ scroll-behavior:smooth; }
 body{
   margin:0; background:var(--ink); color:var(--bone);
   font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
-  overflow-x:hidden; perspective:1400px; perspective-origin:50% 40%;
+  overflow-x:hidden;
   cursor:crosshair;
 }
 body::after{ /* vignette + scanlines */
@@ -64,6 +64,9 @@ body::before{ /* grain */
 @keyframes drip{ 0%{ transform:translateY(-12vh) scaleY(.4); opacity:0 } 12%{opacity:.9} 100%{ transform:translateY(46vh) scaleY(1.6); opacity:0 } }
 
 main, header.nav, footer.foot{ position:relative; z-index:5; }
+/* depth lives on main, not body: perspective on body turns fixed layers (#scene, .drips) into
+   body-relative boxes and widens the page past the viewport. */
+main{ perspective:1400px; perspective-origin:50% 40%; }
 
 /* nav */
 .nav{
