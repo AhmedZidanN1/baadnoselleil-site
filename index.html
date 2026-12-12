@@ -162,6 +162,12 @@ main{ perspective:1400px; perspective-origin:50% 40%; }
 }
 #audioPill .dot{ width:8px; height:8px; border-radius:50%; background:var(--blood-2); box-shadow:0 0 12px var(--blood-2); animation:pulseMark 2.2s infinite; }
 
+/* on a phone the pill sits over the hero buttons; shrink it to a round control */
+@media (max-width:560px){
+  #audioPill{ width:44px; height:44px; padding:0; justify-content:center; gap:0;
+    inset-inline-end:12px; bottom:12px; }
+  #audioPill #audioTxt{ display:none; }
+}
 @media (prefers-reduced-motion: reduce){
   body::before, .drips span, .hero__title{ animation:none !important; }
   .card, .hero__bg{ transition:none !important; }
