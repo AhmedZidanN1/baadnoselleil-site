@@ -215,8 +215,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
   .filters__group { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; scrollbar-width: none;
                     /* the trailing chip used to be sliced in half at the edge, which reads as a
                        broken chip ("19" for 2019): fade the edge instead of cutting it */
-                    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 26px);
-                    mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 26px); }
+                    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0) 8px, #000 44px);
+                    mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0) 8px, #000 44px); }
   .filters__group::-webkit-scrollbar { display: none; }
   .filters__label { flex: 0 0 auto; }
   .chip--filter, .chip--link { flex: 0 0 auto; white-space: nowrap; }
