@@ -33,6 +33,7 @@
 
   // the sponsor gate runs first when ads are on, then the film opens
   function play(f) {
+    try { document.dispatchEvent(new CustomEvent('bnl:moment', { detail: { moment: 'film', peak: 0.34 } })); } catch (e) {}
     if (typeof window.adGateOpen === 'function' && window.adGateOpen(() => open(f))) return;
     open(f);
   }

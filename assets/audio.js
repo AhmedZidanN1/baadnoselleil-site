@@ -15,6 +15,18 @@
   var bag = [];
   var AMB = 'ambience.mp3';
 
+  // Real recordings (freesound.org, CC0) for named moments instead of the generated
+  // library: the generated cues still handle scrolling, these land on an apparition,
+  // the gate, or the moment a film page opens.
+  var MOMENTS = {
+    ghost:  ['moment-whisper.mp3'],
+    skull:  ['moment-wail.mp3', 'moment-moan.mp3'],
+    gate:   ['moment-drone.mp3'],
+    film:   ['moment-scream.mp3'],
+    bleed:  ['moment-childlaugh.mp3']
+  };
+  var momentBuf = {};
+
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var KEY = 'bnl-sound';
   var want = null;
@@ -76,12 +88,15 @@
   }
 
   function loadBuffers() {
-    var files = NAMES.concat([AMB]);
+    var extra = [];
+    for (var k in MOMENTS) extra = extra.concat(MOMENTS[k]);
+    var files = NAMES.concat([AMB]).concat(extra);
     files.forEach(function (name) {
       fetch(SFX + name).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
         return new Promise(function (res, rej) { ctx.decodeAudioData(buf, res, rej); });
       }).then(function (audio) {
         buffers[name] = audio;
+        if (name.indexOf('moment-') === 0) momentBuf[name] = audio;
         if (name === AMB) startAmbience();
       }).catch(function () { /* a missing cue must never break the page */ });
     });
@@ -123,6 +138,25 @@
     var g = ctx.createGain();
     var peak = name.indexOf('impact') === 0 ? 0.52 : name.indexOf('whisper') === 0 ? 0.34 : name.indexOf('sting') === 0 ? 0.40 : 0.36;
     g.gain.value = peak;
+    src.connect(g).connect(master);
+    src.start(0);
+  }
+
+  var momentLast = {};
+  function moment(kind, peak) {
+    if (!on || !ctx || ctx.state !== 'running') return;
+    var list = MOMENTS[kind];
+    if (!list) return;
+    var now = performance.now();
+    if (momentLast[kind] && now - momentLast[kind] < 2600) return;   // never stacked
+    momentLast[kind] = now;
+    var name = list[(Math.random() * list.length) | 0];
+    var buf = momentBuf[name] || buffers[name];
+    if (!buf) return;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    var g = ctx.createGain();
+    g.gain.value = peak == null ? 0.55 : peak;
     src.connect(g).connect(master);
     src.start(0);
   }
@@ -183,4 +217,8 @@
   if (document.readyState === 'complete') document.body.appendChild(btn);
 
   document.addEventListener('bnl:cue', function (ev) { cue((ev.detail && ev.detail.kind) || 'section'); });
+  document.addEventListener('bnl:moment', function (ev) {
+    var d = ev.detail || {};
+    moment(d.moment, d.peak);
+  });
 })();

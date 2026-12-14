@@ -362,10 +362,10 @@
     if (scrollEnergy > 9) {
       // each scroll gets a different effect than the one before it: the bag is
       // shuffled, so nothing repeats until the whole set has been used
-      if (!scrollBag.length) scrollBag = bag(['splat', 'ghost', 'face', 'flicker', 'pulse']);
+      if (!scrollBag.length) scrollBag = bag(['ghost', 'face', 'flicker', 'pulse']);
       var pickFx = scrollBag.pop();
-      if (pickFx === 'splat') spawnSplat(rand(W * 0.14, W * 0.86), rand(H * 0.18, H * 0.82), rand(0.7, 1.3));
-      else if (pickFx === 'ghost') spawnWisp();
+      // blood lives on titles and posters only: no splatter lands on the page
+      if (pickFx === 'ghost') spawnWisp();
       else if (pickFx === 'face') spawnFace();
       else if (pickFx === 'flicker') flicker();
       else pulse();
@@ -416,22 +416,29 @@
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
+  function isCrime(el) {
+    var host = el.closest ? el.closest('[data-genres]') : null;
+    var g = (host && host.getAttribute('data-genres')) || el.getAttribute('data-genres') || '';
+    return /جريمة|crime/i.test(g);
+  }
+
   function wet(el) {
     if (!el || el.dataset.wet === '1') return;
+    if (isCrime(el)) { el.dataset.wet = '1'; return; }   // crime stays clean and cold
     el.dataset.wet = '1';
     if (getComputedStyle(el).position === 'static') el.classList.add('drip-host');
     var edge = document.createElement('span');
     edge.className = 'drip-edge';
     edge.setAttribute('aria-hidden', 'true');
-    var n = el.matches('.card, .cat-card, .feature__poster, .mv__poster') ? 1 : Math.round(rnd(2, 4));
+    var n = el.matches('.card, .cat-card, .feature__poster, .mv__poster') ? 1 : Math.round(rnd(2, 3));
     for (var i = 0; i < n; i++) {
       var d = document.createElement('i');
       d.className = 'drip';
       d.style.left = rnd(8, 88).toFixed(1) + '%';
-      d.style.width = rnd(1.8, 3.6).toFixed(1) + 'px';
-      d.style.setProperty('--h', rnd(12, 30).toFixed(0) + 'px');
-      d.style.setProperty('--d', rnd(3.2, 7.5).toFixed(1) + 's');
-      d.style.setProperty('--delay', rnd(0, 2.4).toFixed(1) + 's');
+      d.style.width = rnd(1.4, 2.6).toFixed(1) + 'px';
+      d.style.setProperty('--h', rnd(10, 22).toFixed(0) + 'px');
+      d.style.setProperty('--d', rnd(6.5, 11).toFixed(1) + 's');
+      d.style.setProperty('--delay', rnd(0, 4.5).toFixed(1) + 's');
       edge.appendChild(d);
     }
     el.appendChild(edge);
@@ -445,7 +452,7 @@
     var posters = document.querySelectorAll(art + ':not([data-wet])');
     Array.prototype.forEach.call(posters, function (el) {
       // one poster in three carries blood, so a row never turns into a wall of red
-      if (Math.random() < 0.34) wet(el);
+      if (Math.random() < 0.22) wet(el);
       else el.dataset.wet = '1';
     });
   }
@@ -478,11 +485,15 @@
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     c.style.width = W + 'px'; c.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    oc.width = c.width; oc.height = c.height;
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   size();
   window.addEventListener('resize', size);
 
   var cur = null;
+  var oc = document.createElement('canvas');
+  var octx = oc.getContext('2d');
 
   // the two plates are rendered offline (tools/make-apparitions.py): a real skull photograph,
   // graded and sunk in shadow, and the pale mask. Drawn small, dim, and dissolving.
@@ -493,14 +504,15 @@
     plates[k] = im;
   });
 
-  function drawPlate(kind, x, y, s, a) {
+  function drawPlate(kind, x, y, s, a, target) {
     var im = plates[kind];
     if (!im || !im.complete || !im.naturalWidth) return;
     var h = s * im.naturalHeight / im.naturalWidth;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, a));
-    ctx.drawImage(im, x - s / 2, y - h / 2, s, h);
-    ctx.restore();
+    var g2 = target || ctx;
+    g2.save();
+    g2.globalAlpha = Math.max(0, Math.min(1, a));
+    g2.drawImage(im, x - s / 2, y - h / 2, s, h);
+    g2.restore();
   }
 
   function spawn() {
@@ -511,25 +523,47 @@
       x: W / 2 + side * Math.min(W * 0.26, 300),
       y: H * (0.44 + Math.random() * 0.16),
       s: Math.min(W, H) * (kind === 'mask' ? 0.34 : 0.34),
-      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.74 : 0.66,
+      t: 0, ttl: 10500 + Math.random() * 2500, peak: kind === 'mask' ? 0.70 : 0.62,
     };
+    document.dispatchEvent(new CustomEvent('bnl:moment', {
+      detail: { moment: kind === 'mask' ? 'ghost' : 'skull' }
+    }));
   }
 
-  function loop() {
+  var lastT = 0;
+  function loop(ts) {
+    var dt = lastT ? Math.min(48, ts - lastT) : 16;
+    lastT = ts;
     ctx.clearRect(0, 0, W, H);
     if (cur) {
-      cur.t += 16;
+      cur.t += dt;
       var p = cur.t / cur.ttl;
-      var a = p < 0.22 ? p / 0.22 : p > 0.78 ? (1 - p) / 0.22 : 1;
+      // slow in, a long hold, then a dissolve: deliberate, not a flash
+      var a = p < 0.16 ? p / 0.16 : p > 0.74 ? (1 - p) / 0.26 : 1;
       a = Math.max(0, Math.min(1, a)) * cur.peak;
-      drawPlate(cur.kind, cur.x, cur.y, cur.s, a);
+      if (a > 0.02) {
+        octx.clearRect(0, 0, W, H);
+        drawPlate(cur.kind, cur.x, cur.y, cur.s, a, octx);
+        var off = Math.sin(cur.t / 190) * 1.8 * a;
+        var band = 24;
+        for (var y = 0; y < H; y += band) {
+          ctx.drawImage(oc, 0, Math.round(y * dpr), oc.width, Math.round(band * dpr), off, y, W, band);
+        }
+        // vignette pulse: the room leans in while the thing is on screen
+        var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.72);
+        g.addColorStop(0, 'rgba(0,0,0,0)');
+        g.addColorStop(1, 'rgba(0,0,0,' + (0.55 * a).toFixed(3) + ')');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
       if (p >= 1) cur = null;
     }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  setTimeout(spawn, 3200);   // it shows itself soon after the page settles
+  setTimeout(spawn, 4200);   // it shows itself soon after the page settles
   (function clock() {
-    setTimeout(function () { if (!cur) spawn(); clock(); }, 11000 + Math.random() * 9000);
+    // rare on purpose: one apparition every 20-32 seconds, never two at once
+    setTimeout(function () { if (!cur) spawn(); clock(); }, 20000 + Math.random() * 12000);
   })();
 })();

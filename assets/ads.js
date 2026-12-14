@@ -42,6 +42,7 @@
   }
 
   function open(link) {
+    try { document.dispatchEvent(new CustomEvent('bnl:moment', { detail: { moment: 'gate', peak: 0.5 } })); } catch (e) {}
     target = link;
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
