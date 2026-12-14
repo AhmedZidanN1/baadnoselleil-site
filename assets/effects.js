@@ -484,103 +484,22 @@
 
   var cur = null;
 
-  function mask(x, y, s, a) {
-    ctx.save();
-    ctx.translate(x, y);
-    // the shape: wide forehead, hollow cheeks, a long tapering chin
-    function face(sc) {
-      ctx.beginPath();
-      ctx.moveTo(0, -0.62 * sc);
-      ctx.bezierCurveTo(0.24 * sc, -0.60 * sc, 0.36 * sc, -0.34 * sc, 0.34 * sc, -0.02 * sc);
-      ctx.bezierCurveTo(0.32 * sc, 0.24 * sc, 0.16 * sc, 0.48 * sc, 0.05 * sc, 0.64 * sc);
-      ctx.bezierCurveTo(0.02 * sc, 0.68 * sc, -0.02 * sc, 0.68 * sc, -0.05 * sc, 0.64 * sc);
-      ctx.bezierCurveTo(-0.16 * sc, 0.48 * sc, -0.32 * sc, 0.24 * sc, -0.34 * sc, -0.02 * sc);
-      ctx.bezierCurveTo(-0.36 * sc, -0.34 * sc, -0.24 * sc, -0.60 * sc, 0, -0.62 * sc);
-      ctx.closePath();
-    }
-    // a shadow behind it so the face surfaces out of the dark instead of sitting on top
-    var halo = ctx.createRadialGradient(0, 0, s * 0.12, 0, 0, s * 0.95);
-    halo.addColorStop(0, 'rgba(0,0,0,' + (a * 0.55) + ')');
-    halo.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.ellipse(0, s * 0.02, s * 0.9, s * 1.0, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // the pale rubber
-    var g = ctx.createRadialGradient(-s * 0.08, -s * 0.18, s * 0.06, 0, s * 0.05, s * 0.8);
-    g.addColorStop(0, 'rgba(238,234,226,' + (a * 0.9) + ')');
-    g.addColorStop(0.55, 'rgba(196,192,184,' + (a * 0.62) + ')');
-    g.addColorStop(1, 'rgba(120,116,110,' + (a * 0.18) + ')');
-    ctx.fillStyle = g;
-    face(s); ctx.fill();
-    // shadow down the sides of the face
-    ctx.save(); face(s); ctx.clip();
-    var sh = ctx.createLinearGradient(-s * 0.34, 0, s * 0.34, 0);
-    sh.addColorStop(0, 'rgba(0,0,0,' + (a * 0.5) + ')');
-    sh.addColorStop(0.3, 'rgba(0,0,0,0)');
-    sh.addColorStop(0.7, 'rgba(0,0,0,0)');
-    sh.addColorStop(1, 'rgba(0,0,0,' + (a * 0.5) + ')');
-    ctx.fillStyle = sh; ctx.fillRect(-s * 0.4, -s * 0.7, s * 0.8, s * 1.4);
-    ctx.restore();
-    // hollow, tilted eyes
-    ctx.fillStyle = 'rgba(3,2,4,' + (a * 0.96) + ')';
-    [-1, 1].forEach(function (k) {
-      ctx.save();
-      ctx.translate(k * s * 0.145, -s * 0.13);
-      ctx.rotate(k * 0.5);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, s * 0.105, s * 0.052, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    });
-    // the scream: a long open mouth
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.055, s * 0.2);
-    ctx.bezierCurveTo(-s * 0.09, s * 0.34, -s * 0.07, s * 0.46, 0, s * 0.47);
-    ctx.bezierCurveTo(s * 0.07, s * 0.46, s * 0.09, s * 0.34, s * 0.055, s * 0.2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
+  // the two plates are rendered offline (tools/make-apparitions.py): a real skull photograph,
+  // graded and sunk in shadow, and the pale mask. Drawn small, dim, and dissolving.
+  var plates = {};
+  ['mask', 'skull'].forEach(function (k) {
+    var im = new Image();
+    im.src = 'assets/apparitions/' + k + '.png';
+    plates[k] = im;
+  });
 
-  function skull(x, y, s, a) {
+  function drawPlate(kind, x, y, s, a) {
+    var im = plates[kind];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    var h = s * im.naturalHeight / im.naturalWidth;
     ctx.save();
-    ctx.translate(x, y);
-    var g = ctx.createRadialGradient(0, -s * 0.12, s * 0.08, 0, 0, s * 0.7);
-    g.addColorStop(0, 'rgba(232,228,216,' + (a * 0.92) + ')');
-    g.addColorStop(1, 'rgba(150,146,136,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.ellipse(0, -s * 0.05, s * 0.34, s * 0.36, 0, 0, Math.PI * 2);   // cranium
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(0, s * 0.28, s * 0.2, s * 0.17, 0, 0, Math.PI * 2);    // jaw
-    ctx.fill();
-    ctx.fillStyle = 'rgba(4,3,5,' + (a * 0.95) + ')';
-    [-1, 1].forEach(function (k) {
-      ctx.beginPath();
-      ctx.ellipse(k * s * 0.145, -s * 0.03, s * 0.115, s * 0.1, k * 0.12, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    var sh = ctx.createLinearGradient(0, -s * 0.42, 0, s * 0.05);
-    sh.addColorStop(0, 'rgba(0,0,0,' + (a * 0.5) + ')');
-    sh.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = sh;
-    ctx.beginPath();
-    ctx.ellipse(0, -s * 0.16, s * 0.33, s * 0.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(4,3,5,' + (a * 0.95) + ')';
-    ctx.beginPath();                                                    // nasal hole
-    ctx.moveTo(0, s * 0.08); ctx.lineTo(-s * 0.05, s * 0.18); ctx.lineTo(s * 0.05, s * 0.18);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(4,3,5,' + (a * 0.8) + ')';                  // teeth
-    ctx.lineWidth = Math.max(1, s * 0.007);
-    for (var i = -4; i <= 4; i++) {
-      ctx.beginPath();
-      ctx.moveTo(i * s * 0.042, s * 0.21);
-      ctx.lineTo(i * s * 0.042, s * 0.33);
-      ctx.stroke();
-    }
+    ctx.globalAlpha = Math.max(0, Math.min(1, a));
+    ctx.drawImage(im, x - s / 2, y - h / 2, s, h);
     ctx.restore();
   }
 
@@ -589,10 +508,10 @@
     var side = Math.random() < 0.5 ? -1 : 1;
     cur = {
       kind: kind,
-      x: W / 2 + side * Math.min(W * 0.3, 340),
-      y: H * (0.46 + Math.random() * 0.16),
-      s: Math.min(W, H) * (kind === 'mask' ? 0.34 : 0.26),
-      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.5 : 0.55,
+      x: W / 2 + side * Math.min(W * 0.26, 300),
+      y: H * (0.44 + Math.random() * 0.16),
+      s: Math.min(W, H) * (kind === 'mask' ? 0.30 : 0.34),
+      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.55 : 0.62,
     };
   }
 
@@ -603,7 +522,7 @@
       var p = cur.t / cur.ttl;
       var a = p < 0.22 ? p / 0.22 : p > 0.78 ? (1 - p) / 0.22 : 1;
       a = Math.max(0, Math.min(1, a)) * cur.peak;
-      if (cur.kind === 'mask') mask(cur.x, cur.y, cur.s, a); else skull(cur.x, cur.y, cur.s, a);
+      drawPlate(cur.kind, cur.x, cur.y, cur.s, a);
       if (p >= 1) cur = null;
     }
     requestAnimationFrame(loop);
