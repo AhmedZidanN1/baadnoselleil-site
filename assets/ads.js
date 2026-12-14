@@ -40,10 +40,16 @@
     if (adBox && !adBox.dataset.filled) {
       adBox.dataset.filled = '1';
       var tpl = overlay.querySelector('template[data-ad-gate-src]');
-      if (tpl) adBox.appendChild(tpl.content.cloneNode(true));
-      // scripts inside a cloned template never run: rebuild them by hand
       if (tpl) {
-        tpl.content.querySelectorAll('script').forEach(function () {});
+        // scripts inside a cloned template never run, so they are rebuilt by hand
+        var frag = tpl.content.cloneNode(true);
+        adBox.appendChild(frag);
+        tpl.content.querySelectorAll('script').forEach(function (old) {
+          var s = document.createElement('script');
+          for (var i = 0; i < old.attributes.length; i++) s.setAttribute(old.attributes[i].name, old.attributes[i].value);
+          s.text = old.textContent;
+          adBox.appendChild(s);
+        });
       }
     }
     opened = Date.now();

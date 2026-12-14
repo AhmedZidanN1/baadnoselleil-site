@@ -1,7 +1,7 @@
 {
- "enabled": false,
+ "enabled": true,
  "wait": 5,
- "banner": "",
- "film": "",
- "interstitial": ""
+ "banner": "<script type=\"text/javascript\">\n  atOptions = {\n    'key' : 'a74384c43d02dba251bd3fa1290d60f7',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script type=\"text/javascript\" src=\"https://bancadeltempoidea.org/22/a74384c43d02dba251bd3fa1290d60f7\"></script>",
+ "film": "<script type=\"text/javascript\">\n  atOptions = {\n    'key' : 'a74384c43d02dba251bd3fa1290d60f7',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script type=\"text/javascript\" src=\"https://bancadeltempoidea.org/22/a74384c43d02dba251bd3fa1290d60f7\"></script>",
+ "interstitial": "<script type=\"text/javascript\">\n  atOptions = {\n    'key' : 'a74384c43d02dba251bd3fa1290d60f7',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script type=\"text/javascript\" src=\"https://bancadeltempoidea.org/22/a74384c43d02dba251bd3fa1290d60f7\"></script>"
 }
