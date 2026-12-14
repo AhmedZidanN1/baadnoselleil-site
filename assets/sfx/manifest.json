@@ -1,100 +1,482 @@
 {
  "cues": [
   {
-   "file": "whoosh-1.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-1.mp3",
+   "kind": "musicbox",
+   "bytes": 34317
   },
   {
-   "file": "whoosh-2.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-2.mp3",
+   "kind": "musicbox",
+   "bytes": 35997
   },
   {
-   "file": "whoosh-3.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-3.mp3",
+   "kind": "musicbox",
+   "bytes": 37677
   },
   {
-   "file": "whoosh-4.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-4.mp3",
+   "kind": "musicbox",
+   "bytes": 39357
   },
   {
-   "file": "whoosh-5.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-5.mp3",
+   "kind": "musicbox",
+   "bytes": 41037
   },
   {
-   "file": "whoosh-6.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-6.mp3",
+   "kind": "musicbox",
+   "bytes": 42717
   },
   {
-   "file": "whoosh-7.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-7.mp3",
+   "kind": "musicbox",
+   "bytes": 44397
   },
   {
-   "file": "whoosh-8.mp3",
-   "kind": "whoosh"
+   "file": "musicbox-8.mp3",
+   "kind": "musicbox",
+   "bytes": 46077
   },
   {
-   "file": "impact-1.mp3",
-   "kind": "impact"
+   "file": "musicbox-9.mp3",
+   "kind": "musicbox",
+   "bytes": 47757
   },
   {
-   "file": "impact-2.mp3",
-   "kind": "impact"
+   "file": "creak-1.mp3",
+   "kind": "creak",
+   "bytes": 23229
   },
   {
-   "file": "impact-3.mp3",
-   "kind": "impact"
+   "file": "creak-2.mp3",
+   "kind": "creak",
+   "bytes": 25245
   },
   {
-   "file": "impact-4.mp3",
-   "kind": "impact"
+   "file": "creak-3.mp3",
+   "kind": "creak",
+   "bytes": 27597
   },
   {
-   "file": "impact-5.mp3",
-   "kind": "impact"
+   "file": "creak-4.mp3",
+   "kind": "creak",
+   "bytes": 29613
   },
   {
-   "file": "impact-6.mp3",
-   "kind": "impact"
+   "file": "creak-5.mp3",
+   "kind": "creak",
+   "bytes": 31629
   },
   {
-   "file": "impact-7.mp3",
-   "kind": "impact"
+   "file": "creak-6.mp3",
+   "kind": "creak",
+   "bytes": 33645
   },
   {
-   "file": "impact-8.mp3",
-   "kind": "impact"
+   "file": "creak-7.mp3",
+   "kind": "creak",
+   "bytes": 35997
+  },
+  {
+   "file": "creak-8.mp3",
+   "kind": "creak",
+   "bytes": 38013
+  },
+  {
+   "file": "creak-9.mp3",
+   "kind": "creak",
+   "bytes": 40029
   },
   {
    "file": "whisper-1.mp3",
-   "kind": "whisper"
+   "kind": "whisper",
+   "bytes": 23229
   },
   {
    "file": "whisper-2.mp3",
-   "kind": "whisper"
+   "kind": "whisper",
+   "bytes": 25917
   },
   {
    "file": "whisper-3.mp3",
-   "kind": "whisper"
+   "kind": "whisper",
+   "bytes": 28269
   },
   {
    "file": "whisper-4.mp3",
-   "kind": "whisper"
+   "kind": "whisper",
+   "bytes": 30957
+  },
+  {
+   "file": "whisper-5.mp3",
+   "kind": "whisper",
+   "bytes": 33309
+  },
+  {
+   "file": "whisper-6.mp3",
+   "kind": "whisper",
+   "bytes": 23229
+  },
+  {
+   "file": "whisper-7.mp3",
+   "kind": "whisper",
+   "bytes": 25917
+  },
+  {
+   "file": "whisper-8.mp3",
+   "kind": "whisper",
+   "bytes": 28269
+  },
+  {
+   "file": "whisper-9.mp3",
+   "kind": "whisper",
+   "bytes": 30957
+  },
+  {
+   "file": "whisper-10.mp3",
+   "kind": "whisper",
+   "bytes": 33309
+  },
+  {
+   "file": "drone-1.mp3",
+   "kind": "drone",
+   "bytes": 45741
+  },
+  {
+   "file": "drone-2.mp3",
+   "kind": "drone",
+   "bytes": 49773
+  },
+  {
+   "file": "drone-3.mp3",
+   "kind": "drone",
+   "bytes": 54141
+  },
+  {
+   "file": "drone-4.mp3",
+   "kind": "drone",
+   "bytes": 58173
+  },
+  {
+   "file": "drone-5.mp3",
+   "kind": "drone",
+   "bytes": 62541
+  },
+  {
+   "file": "drone-6.mp3",
+   "kind": "drone",
+   "bytes": 66573
+  },
+  {
+   "file": "drone-7.mp3",
+   "kind": "drone",
+   "bytes": 70941
+  },
+  {
+   "file": "drone-8.mp3",
+   "kind": "drone",
+   "bytes": 74973
   },
   {
    "file": "sting-1.mp3",
-   "kind": "sting"
+   "kind": "sting",
+   "bytes": 28941
   },
   {
    "file": "sting-2.mp3",
-   "kind": "sting"
+   "kind": "sting",
+   "bytes": 30957
   },
   {
    "file": "sting-3.mp3",
-   "kind": "sting"
+   "kind": "sting",
+   "bytes": 32973
   },
   {
    "file": "sting-4.mp3",
-   "kind": "sting"
+   "kind": "sting",
+   "bytes": 35325
+  },
+  {
+   "file": "sting-5.mp3",
+   "kind": "sting",
+   "bytes": 28941
+  },
+  {
+   "file": "sting-6.mp3",
+   "kind": "sting",
+   "bytes": 30957
+  },
+  {
+   "file": "sting-7.mp3",
+   "kind": "sting",
+   "bytes": 32973
+  },
+  {
+   "file": "sting-8.mp3",
+   "kind": "sting",
+   "bytes": 35325
+  },
+  {
+   "file": "sting-9.mp3",
+   "kind": "sting",
+   "bytes": 28941
+  },
+  {
+   "file": "sting-10.mp3",
+   "kind": "sting",
+   "bytes": 30957
+  },
+  {
+   "file": "scream-1.mp3",
+   "kind": "scream",
+   "bytes": 19197
+  },
+  {
+   "file": "scream-2.mp3",
+   "kind": "scream",
+   "bytes": 20541
+  },
+  {
+   "file": "scream-3.mp3",
+   "kind": "scream",
+   "bytes": 21885
+  },
+  {
+   "file": "scream-4.mp3",
+   "kind": "scream",
+   "bytes": 23229
+  },
+  {
+   "file": "scream-5.mp3",
+   "kind": "scream",
+   "bytes": 19197
+  },
+  {
+   "file": "scream-6.mp3",
+   "kind": "scream",
+   "bytes": 20541
+  },
+  {
+   "file": "scream-7.mp3",
+   "kind": "scream",
+   "bytes": 21885
+  },
+  {
+   "file": "scream-8.mp3",
+   "kind": "scream",
+   "bytes": 23229
+  },
+  {
+   "file": "scream-9.mp3",
+   "kind": "scream",
+   "bytes": 19197
+  },
+  {
+   "file": "panic-1.mp3",
+   "kind": "panic",
+   "bytes": 16173
+  },
+  {
+   "file": "panic-2.mp3",
+   "kind": "panic",
+   "bytes": 17517
+  },
+  {
+   "file": "panic-3.mp3",
+   "kind": "panic",
+   "bytes": 18525
+  },
+  {
+   "file": "panic-4.mp3",
+   "kind": "panic",
+   "bytes": 19533
+  },
+  {
+   "file": "panic-5.mp3",
+   "kind": "panic",
+   "bytes": 20877
+  },
+  {
+   "file": "panic-6.mp3",
+   "kind": "panic",
+   "bytes": 21885
+  },
+  {
+   "file": "panic-7.mp3",
+   "kind": "panic",
+   "bytes": 22893
+  },
+  {
+   "file": "laugh-1.mp3",
+   "kind": "laugh",
+   "bytes": 31629
+  },
+  {
+   "file": "laugh-2.mp3",
+   "kind": "laugh",
+   "bytes": 33645
+  },
+  {
+   "file": "laugh-3.mp3",
+   "kind": "laugh",
+   "bytes": 35997
+  },
+  {
+   "file": "laugh-4.mp3",
+   "kind": "laugh",
+   "bytes": 38013
+  },
+  {
+   "file": "laugh-5.mp3",
+   "kind": "laugh",
+   "bytes": 40029
+  },
+  {
+   "file": "laugh-6.mp3",
+   "kind": "laugh",
+   "bytes": 42045
+  },
+  {
+   "file": "laugh-7.mp3",
+   "kind": "laugh",
+   "bytes": 44397
+  },
+  {
+   "file": "heartbeat-1.mp3",
+   "kind": "heartbeat",
+   "bytes": 34317
+  },
+  {
+   "file": "heartbeat-2.mp3",
+   "kind": "heartbeat",
+   "bytes": 37341
+  },
+  {
+   "file": "heartbeat-3.mp3",
+   "kind": "heartbeat",
+   "bytes": 40029
+  },
+  {
+   "file": "heartbeat-4.mp3",
+   "kind": "heartbeat",
+   "bytes": 34317
+  },
+  {
+   "file": "heartbeat-5.mp3",
+   "kind": "heartbeat",
+   "bytes": 37341
+  },
+  {
+   "file": "heartbeat-6.mp3",
+   "kind": "heartbeat",
+   "bytes": 40029
+  },
+  {
+   "file": "door-1.mp3",
+   "kind": "fx",
+   "bytes": 31629
+  },
+  {
+   "file": "door-2.mp3",
+   "kind": "fx",
+   "bytes": 34317
+  },
+  {
+   "file": "door-3.mp3",
+   "kind": "fx",
+   "bytes": 37341
+  },
+  {
+   "file": "door-4.mp3",
+   "kind": "fx",
+   "bytes": 40029
+  },
+  {
+   "file": "chains-1.mp3",
+   "kind": "fx",
+   "bytes": 25917
+  },
+  {
+   "file": "chains-2.mp3",
+   "kind": "fx",
+   "bytes": 29613
+  },
+  {
+   "file": "chains-3.mp3",
+   "kind": "fx",
+   "bytes": 32973
+  },
+  {
+   "file": "glass-1.mp3",
+   "kind": "fx",
+   "bytes": 17517
+  },
+  {
+   "file": "glass-2.mp3",
+   "kind": "fx",
+   "bytes": 19869
+  },
+  {
+   "file": "glass-3.mp3",
+   "kind": "fx",
+   "bytes": 21885
+  },
+  {
+   "file": "breath-1.mp3",
+   "kind": "fx",
+   "bytes": 34317
+  },
+  {
+   "file": "breath-2.mp3",
+   "kind": "fx",
+   "bytes": 40029
+  },
+  {
+   "file": "whoosh-1.mp3",
+   "kind": "whoosh",
+   "bytes": 13485
+  },
+  {
+   "file": "whoosh-2.mp3",
+   "kind": "whoosh",
+   "bytes": 16173
+  },
+  {
+   "file": "whoosh-3.mp3",
+   "kind": "whoosh",
+   "bytes": 19197
+  },
+  {
+   "file": "whoosh-4.mp3",
+   "kind": "whoosh",
+   "bytes": 21885
+  },
+  {
+   "file": "impact-1.mp3",
+   "kind": "impact",
+   "bytes": 25917
+  },
+  {
+   "file": "impact-2.mp3",
+   "kind": "impact",
+   "bytes": 28941
+  },
+  {
+   "file": "impact-3.mp3",
+   "kind": "impact",
+   "bytes": 31629
+  },
+  {
+   "file": "impact-4.mp3",
+   "kind": "impact",
+   "bytes": 34317
   }
- ]
+ ],
+ "ambience": "ambience.mp3",
+ "version": 2,
+ "note": "synthesised locally; no third-party audio, no film audio"
 }

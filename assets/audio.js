@@ -153,7 +153,7 @@
         if (!e.isIntersecting) return;
         if (!armed) return;
         cue('section');
-        if (Math.random() < 0.12) setTimeout(function () { cue('whisper'); }, 260);
+        if (Math.random() < 0.2) setTimeout(function () { cue('whisper'); }, 260);
       });
     }, { threshold: 0.45, rootMargin: '-8% 0px -12% 0px' });
     var blocks = document.querySelectorAll('.row, .hero, .section-head, .watch-page__head, .filters, .cta-band');
@@ -163,7 +163,7 @@
   window.addEventListener('scroll', function () {
     if (!armed || !on) { lastScroll = window.scrollY; return; }
     var y = window.scrollY;
-    if (Math.abs(y - lastScroll) > 460) { cue('step'); lastScroll = y; }
+    if (Math.abs(y - lastScroll) > 240) { cue('step'); lastScroll = y; }
   }, { passive: true });
 
   // the toggle only exists once the page knows it may make sound

@@ -1,0 +1,384 @@
+// Blood, ghosts and faces for بعد نص الليل.
+// One full-screen canvas behind the content: drips that run down the top edge as you
+// scroll, splatter that lands on the page, wisps that drift across it, and faces that
+// surface and sink back. Every spawn draws from a shuffled bag of shapes, so nothing
+// repeats until the bag is empty, and the ambient layer keeps going while the page is
+// still. Nothing renders under prefers-reduced-motion.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  var canvas = document.createElement('canvas');
+  canvas.className = 'fx';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext('2d');
+
+  var W = 0, H = 0, DPR = 1;
+  function size() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size, { passive: true });
+
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+  var pick = function (arr) { return arr[(Math.random() * arr.length) | 0]; };
+
+  // ---------- shuffled bags: no repeat until the set is exhausted ----------
+  function bag(items) {
+    var pool = [];
+    return function next() {
+      if (!pool.length) {
+        pool = items.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = (Math.random() * (i + 1)) | 0;
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+      }
+      return pool.pop();
+    };
+  }
+
+  var drips = [], splats = [], wisps = [], faces = [];
+  var lastScroll = window.scrollY || 0;
+  var scrollEnergy = 0;
+
+  // ---------- blood ----------
+  // A drip is a narrow column with a heavy head; it accelerates, stretches, and lets
+  // go of a droplet that keeps falling after the column fades.
+  function spawnDrip(x, strength) {
+    if (drips.length > 44) return;
+    drips.push({
+      x: x == null ? rand(W * 0.02, W * 0.98) : x,
+      y: -rand(10, 60),
+      len: rand(10, 40),
+      w: rand(2.6, 8.5) * (0.7 + strength * 0.7),
+      v: rand(0.6, 2.2) * (0.6 + strength),
+      a: rand(0.75, 1.0),
+      wob: rand(0.2, 0.8),
+      seed: Math.random() * 6.28,
+    });
+  }
+
+  function spawnSplat(x, y, scale) {
+    if (splats.length > 12) return;
+    var drops = [];
+    var n = 8 + ((Math.random() * 10) | 0);
+    for (var i = 0; i < n; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var dist = rand(0.15, 1) * 46 * scale;
+      drops.push({
+        dx: Math.cos(ang) * dist,
+        dy: Math.sin(ang) * dist * 0.8,
+        r: rand(1.2, 5.4) * scale * (1 - dist / (60 * scale)),
+      });
+    }
+    splats.push({ x: x, y: y, drops: drops, life: 0, ttl: rand(2600, 4200), scale: scale });
+  }
+
+  // a standing line of blood along the top edge: it is always there, and it lengthens
+  // as the page is read, so the strongest thing on screen is the first thing you notice
+  var edge = [];
+  function seedEdge() {
+    edge = [];
+    var n = Math.max(9, Math.round(W / 90));
+    for (var i = 0; i < n; i++) {
+      edge.push({
+        x: (i + rand(0.1, 0.9)) * (W / n),
+        w: rand(2.5, 8),
+        len: rand(14, 54),
+        grow: rand(0.02, 0.09),
+        max: rand(70, 210),
+        seed: rand(0, 6.28),
+      });
+    }
+  }
+  seedEdge();
+  window.addEventListener('resize', seedEdge, { passive: true });
+
+  function drawEdge(grow) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(138,7,14,0.92)';
+    ctx.fillRect(0, 0, W, 3);
+    for (var i = 0; i < edge.length; i++) {
+      var e = edge[i];
+      e.len = Math.min(e.max, e.len + e.grow * grow);
+      var wob = Math.sin(e.seed + performance.now() / 1800) * 1.2;
+      var g = ctx.createLinearGradient(e.x, 0, e.x, e.len);
+      g.addColorStop(0, 'rgba(160,8,16,0.95)');
+      g.addColorStop(0.75, 'rgba(120,5,11,0.75)');
+      g.addColorStop(1, 'rgba(96,3,9,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(e.x - e.w / 2 + wob, 0, e.w, e.len, e.w / 2);
+      else ctx.rect(e.x - e.w / 2 + wob, 0, e.w, e.len);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(e.x + wob, e.len, e.w * 0.85, 0, 6.2832);
+      ctx.fillStyle = 'rgba(178,10,18,0.9)';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ---------- ghosts ----------
+  // A pale figure drawn as a stack of soft ellipses: head, shoulders, a trailing body
+  // that frays at the bottom. It drifts across, never quite in focus.
+  function spawnWisp() {
+    if (wisps.length > 3) return;
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    wisps.push({
+      x: dir > 0 ? -140 : W + 140,
+      y: rand(H * 0.18, H * 0.72),
+      dir: dir,
+      v: rand(0.35, 1.15),
+      h: rand(220, 430),
+      a: 0,
+      peak: rand(0.2, 0.38),
+      life: 0,
+      ttl: rand(5200, 9000),
+      tint: pick(['236,240,255', '214,228,255', '255,236,236']),
+    });
+  }
+
+  // ---------- faces ----------
+  // A face that surfaces out of the dark: skull oval, two pinprick eyes, a mouth that
+  // is only a shadow. It comes up, holds, and sinks.
+  function spawnFace() {
+    if (faces.length > 1) return;
+    var side = Math.random() < 0.5;
+    faces.push({
+      x: side ? rand(W * 0.06, W * 0.32) : rand(W * 0.68, W * 0.94),
+      y: rand(H * 0.22, H * 0.66),
+      r: rand(90, 180),
+      a: 0,
+      peak: rand(0.3, 0.5),
+      life: 0,
+      ttl: rand(2400, 4200),
+      eyes: rand(0.5, 1),
+    });
+  }
+
+  function drawDrip(d) {
+    var grad = ctx.createLinearGradient(d.x, d.y - d.len, d.x, d.y);
+    grad.addColorStop(0, 'rgba(96,4,10,0)');
+    grad.addColorStop(0.35, 'rgba(122,6,12,' + (d.a * 0.7) + ')');
+    grad.addColorStop(1, 'rgba(176,10,18,' + d.a + ')');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(d.x - d.w / 2, d.y - d.len, d.w, d.len, d.w / 2)
+      : ctx.rect(d.x - d.w / 2, d.y - d.len, d.w, d.len);
+    ctx.fill();
+    // the head
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.w * 0.95, 0, 6.2832);
+    ctx.fillStyle = 'rgba(188,12,20,' + d.a + ')';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(d.x - d.w * 0.25, d.y - d.w * 0.3, d.w * 0.3, 0, 6.2832);
+    ctx.fillStyle = 'rgba(255,120,120,' + (d.a * 0.35) + ')';
+    ctx.fill();
+  }
+
+  function drawSplat(s) {
+    var k = 1 - s.life / s.ttl;
+    var a = Math.max(0, Math.min(1, k * 1.6));
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.fillStyle = 'rgba(124,6,12,' + (0.5 * a) + ')';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 9 * s.scale, 7 * s.scale, 0, 0, 6.2832);
+    ctx.fill();
+    for (var i = 0; i < s.drops.length; i++) {
+      var p = s.drops[i];
+      ctx.beginPath();
+      ctx.arc(p.dx, p.dy, Math.max(0.6, p.r), 0, 6.2832);
+      ctx.fillStyle = 'rgba(146,8,14,' + (0.42 * a) + ')';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawWisp(w) {
+    var k = w.a / w.peak;
+    var h = w.h, r = h * 0.11;
+    var top = w.y - h * 0.5, bot = w.y + h * 0.55;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var g = ctx.createLinearGradient(0, top, 0, bot);
+    g.addColorStop(0, 'rgba(' + w.tint + ',0)');
+    g.addColorStop(0.35, 'rgba(' + w.tint + ',' + (0.09 * k) + ')');
+    g.addColorStop(0.7, 'rgba(' + w.tint + ',' + (0.07 * k) + ')');
+    g.addColorStop(1, 'rgba(' + w.tint + ',0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(w.x, w.y + h * 0.02, h * 0.14, h * 0.55, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(' + w.tint + ',' + (0.14 * k) + ')';
+    ctx.beginPath();
+    ctx.arc(w.x, w.y - h * 0.3, r, 0, 6.2832);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w.x, w.y - h * 0.14, r * 1.6, r * 0.9, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(' + w.tint + ',' + (0.07 * k) + ')';
+    ctx.beginPath();
+    ctx.ellipse(w.x - r * 1.5, w.y + h * 0.02, r * 0.28, h * 0.16, 0.12, 0, 6.2832);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w.x + r * 1.5, w.y + h * 0.02, r * 0.28, h * 0.16, -0.12, 0, 6.2832);
+    ctx.fill();
+    for (var i = 0; i < 5; i++) {
+      var t = i / 4;
+      ctx.beginPath();
+      ctx.ellipse(w.x + (t - 0.5) * r * 1.2, w.y + h * (0.34 + t * 0.08), r * (0.55 - t * 0.09), r * (0.8 - t * 0.12), 0, 0, 6.2832);
+      ctx.fillStyle = 'rgba(' + w.tint + ',' + (0.05 * k * (1 - t)) + ')';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawFace(f) {
+    var k = f.a / f.peak;
+    var r = f.r;
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    // the skull sits in its own shadow
+    var g = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.5);
+    g.addColorStop(0, 'rgba(10,8,10,' + (0.55 * k) + ')');
+    g.addColorStop(1, 'rgba(6,5,7,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.5, r * 1.7, 0, 0, 6.2832);
+    ctx.fill();
+    // face shape
+    ctx.fillStyle = 'rgba(24,20,22,' + (0.62 * k) + ')';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.62, r * 0.86, 0, 0, 6.2832);
+    ctx.fill();
+    // eyes
+    ctx.fillStyle = 'rgba(255,236,232,' + (0.7 * k * f.eyes) + ')';
+    ctx.beginPath(); ctx.ellipse(-r * 0.22, -r * 0.14, r * 0.045, r * 0.028, 0, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(r * 0.22, -r * 0.14, r * 0.045, r * 0.028, 0, 0, 6.2832); ctx.fill();
+    // a mouth that is only a darker hole
+    ctx.fillStyle = 'rgba(4,3,4,' + (0.7 * k) + ')';
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.42, r * 0.1, r * 0.16 * (0.7 + 0.3 * Math.sin(f.life / 220)), 0, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // ---------- the loop ----------
+  var last = performance.now();
+  var ambientAt = 0;
+  var wispBag = bag(['wisp', 'wisp', 'face', 'splat', 'wisp', 'face']);
+
+  function frame(now) {
+    var dt = Math.min(64, now - last);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    drawEdge(0.35 + scrollEnergy * 0.12);
+
+    // drips grow with scroll energy, then fall on their own
+    scrollEnergy *= 0.94;
+    if (scrollEnergy > 0.6) spawnDrip(null, Math.min(1.6, scrollEnergy / 60));
+    for (var i = drips.length - 1; i >= 0; i--) {
+      var d = drips[i];
+      d.v += 0.045 * (dt / 16);
+      d.y += d.v * (dt / 16) * (1 + scrollEnergy / 120);
+      d.len += d.v * (dt / 16) * 0.35;
+      d.x += Math.sin(d.seed + d.y / 60) * d.wob * 0.25;
+      drawDrip(d);
+      if (d.y - d.len > H + 40) drips.splice(i, 1);
+    }
+
+    for (var s = splats.length - 1; s >= 0; s--) {
+      var sp = splats[s];
+      sp.life += dt;
+      drawSplat(sp);
+      if (sp.life > sp.ttl) splats.splice(s, 1);
+    }
+
+    for (var w = wisps.length - 1; w >= 0; w--) {
+      var wi = wisps[w];
+      wi.life += dt;
+      var ph = wi.life / wi.ttl;
+      wi.a = ph < 0.25 ? wi.peak * (ph / 0.25) : ph > 0.7 ? wi.peak * ((1 - ph) / 0.3) : wi.peak;
+      wi.x += wi.dir * wi.v * (dt / 16);
+      drawWisp(wi);
+      if (wi.life > wi.ttl || wi.x < -260 || wi.x > W + 260) wisps.splice(w, 1);
+    }
+
+    for (var fi = faces.length - 1; fi >= 0; fi--) {
+      var fa = faces[fi];
+      fa.life += dt;
+      var fph = fa.life / fa.ttl;
+      fa.a = fph < 0.3 ? fa.peak * (fph / 0.3) : fph > 0.65 ? fa.peak * ((1 - fph) / 0.35) : fa.peak;
+      drawFace(fa);
+      if (fa.life > fa.ttl) faces.splice(fi, 1);
+    }
+
+    // ambient layer: something always moving, whatever the scroll is doing
+    if (now > ambientAt) {
+      ambientAt = now + rand(1700, 4200);
+      var what = wispBag();
+      if (what === 'wisp') spawnWisp();
+      else if (what === 'face') spawnFace();
+      else spawnSplat(rand(W * 0.1, W * 0.9), rand(H * 0.15, H * 0.85), rand(0.7, 1.5));
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- scroll drives it ----------
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || 0;
+    var dy = Math.abs(y - lastScroll);
+    lastScroll = y;
+    scrollEnergy += dy * 0.25;
+    if (scrollEnergy > 4) {
+      // a burst of drips from the top edge, then a splat somewhere on the page
+      spawnDrip(null, Math.min(1.6, scrollEnergy / 40));
+      spawnDrip(null, Math.min(1.6, scrollEnergy / 30));
+      if (Math.random() < 0.3) spawnSplat(rand(W * 0.08, W * 0.92), rand(H * 0.12, H * 0.88), rand(1.2, 2.6));
+      if (Math.random() < 0.12) spawnFace();
+      if (Math.random() < 0.1) spawnWisp();
+    }
+  }, { passive: true });
+
+  // a first impression on arrival: one drip line across the top, one wisp
+  spawnSplat(rand(W * 0.2, W * 0.8), rand(H * 0.25, H * 0.6), 1.2);
+  setTimeout(spawnWisp, 1400);
+  setTimeout(function () { for (var i = 0; i < 5; i++) spawnDrip(rand(W * 0.05, W * 0.95), 0.8); }, 900);
+
+  // ---------- varied reveal: every element gets its own entrance ----------
+  // A shuffled bag of motions, so a page never shows the same entrance twice in a row.
+  var variants = bag(['rv-tilt', 'rv-zoom', 'rv-glitch', 'rv-swing', 'rv-blur', 'rv-rise', 'rv-skew']);
+  function dress(rootEl) {
+    var nodes = (rootEl || document).querySelectorAll('.card:not(.rv-dressed), .rv:not(.rv-dressed)');
+    Array.prototype.forEach.call(nodes, function (el) {
+      el.classList.add('rv-dressed');
+      el.classList.add(variants());
+    });
+  }
+  dress(document);
+  // grids that render later (the catalogue) get the same treatment
+  document.addEventListener('cat:rendered', function (e) { dress(e.target); });
+  if ('MutationObserver' in window) {
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        if (muts[i].addedNodes.length) { dress(muts[i].target); break; }
+      }
+    });
+    var grid = document.querySelector('[data-cat-grid]');
+    if (grid) mo.observe(grid, { childList: true });
+  }
+})();
