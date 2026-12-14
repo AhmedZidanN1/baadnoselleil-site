@@ -26,32 +26,39 @@
     return m ? m[1] : null;
   }
 
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise((res) => setTimeout(() => res(null), ms))]);
+  }
+
   async function watchLinks() {
-    // The panel writes this file to the repo, so read the repo copy first: the GitHub
-    // contents API is fresh within a minute, the raw CDN can trail it by several.
-    // A link he adds then shows up without a rebuild.
+    // Fast path first: the compact file that ships with the build. It is small, same-origin
+    // and current, so the page renders without waiting on GitHub.
     try {
-      const r = await fetch('https://api.github.com/repos/AhmedZidanN1/baadnoselleil-site/contents/data/watch-links.json?ref=main', { cache: 'no-store' });
-      if (r.ok) {
+      const k = Number(id) % 64;
+      const r = await withTimeout(fetch(`data/watch/${k}.json`, { cache: 'no-store' }), 4000);
+      if (r && r.ok) {
         const j = await r.json();
-        if (j && j.content) {
-          const bin = atob(String(j.content).replace(/\s/g, ''));
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          return JSON.parse(new TextDecoder('utf-8').decode(bytes));
-        }
+        if (j && Object.keys(j).length) return { map: j, compact: true };
       }
     } catch (e) {}
     try {
+      const r = await withTimeout(fetch('data/watch-links.min.json', { cache: 'no-store' }), 4000);
+      if (r && r.ok) {
+        const j = await r.json();
+        if (j && Object.keys(j).length) return { map: j, compact: true };
+      }
+    } catch (e) {}
+    // Fallback: the repo copy, for a link the panel wrote since the last build.
+    try {
       const bust = Math.floor(Date.now() / 60000);
-      const r = await fetch('https://raw.githubusercontent.com/AhmedZidanN1/baadnoselleil-site/main/data/watch-links.json?v=' + bust, { cache: 'no-store' });
-      if (r.ok) return await r.json();
+      const r = await withTimeout(fetch('https://raw.githubusercontent.com/AhmedZidanN1/baadnoselleil-site/main/data/watch-links.json?v=' + bust, { cache: 'no-store' }), 6000);
+      if (r && r.ok) return { map: await r.json(), compact: false };
     } catch (e) {}
     try {
-      const r = await fetch('data/watch-links.json', { cache: 'no-store' });
-      if (r.ok) return await r.json();
+      const r = await withTimeout(fetch('data/watch-links.json', { cache: 'no-store' }), 4000);
+      if (r && r.ok) return { map: await r.json(), compact: false };
     } catch (e) {}
-    return {};
+    return { map: {}, compact: false };
   }
 
   if (!id) {
@@ -60,10 +67,13 @@
   }
 
   Promise.all([
-    fetch('data/catalogue.json').then((r) => r.json()).catch(() => ({ films: [] })),
+    withTimeout(fetch(`data/films/${Number(id) % 64}.json`, { cache: 'no-store' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null), 4000)
+      .then((bucket) => bucket || fetch('data/catalogue.json').then((r) => r.json()).catch(() => ({ films: [] })))
+      .then((b) => (Array.isArray(b) ? { films: b } : b)),
     fetch('data/trailers.json').then((r) => r.json()).catch(() => ({})),
     watchLinks(),
-  ]).then(([cat, trailers, links]) => {
+  ]).then(([cat, trailers, linksPack]) => {
+    const links = (linksPack && linksPack.map) || {};
     const f = (cat.films || []).find((x) => String(x.id) === String(id));
     if (!f) {
       $('[data-mv-title]').textContent = 'الفيلم ده مش موجود في الكتالوج';
@@ -101,7 +111,8 @@
 
     // watch slot
     const watch = $('[data-mv-watch]');
-    const rec = links[String(f.id)];
+    let rec = links[String(f.id)];
+    if (Array.isArray(rec)) rec = { url: rec[0], provider: rec[1], kind: rec[2], region: rec[3] };
     const url = typeof rec === 'string' ? rec : (rec && rec.url) || '';
     if (url) {
       const vid = youtubeId(url);
