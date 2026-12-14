@@ -97,6 +97,11 @@
   var body = document.querySelector('.hero__body');
   var heroTitle = document.querySelector('.hero__title');
 
+  var MODES = ['rack', 'tip', 'dolly', 'twist'];
+  Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r, i) {
+    r.setAttribute('data-motion', MODES[i % MODES.length]);
+  });
+
   var posters = Array.prototype.slice.call(document.querySelectorAll('.card__img'));
   var tracks = Array.prototype.slice.call(document.querySelectorAll('.row__track'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
@@ -123,16 +128,31 @@
       if (heroTitle) heroTitle.style.transform = 'translate3d(0,' + (p * -30).toFixed(1) + 'px,0)';
     }
 
-    // rows: each shelf is a 3D plane that swings toward the viewer as it comes up
-    rows.forEach(function (r) {
-      var rect = r.getBoundingClientRect();
-      if (rect.bottom < -140 || rect.top > vh + 140) return;
+    // rows: every shelf is a 3D plane, but no two shelves move the same way.
+    // rack  - swings on X like a rack you walk past
+    // tip   - tips away on X with a hair of roll
+    // dolly - pushes back and shrinks as it leaves the middle of the screen
+    // twist - rotates on Y, the shelf turns its shoulder to you
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var rect = row.getBoundingClientRect();
+      if (rect.bottom < -140 || rect.top > vh + 140) continue;
       var mid = rect.top + rect.height / 2;
-      var t = (mid - vh / 2) / (vh / 2);              // -1 above, +1 below
-      var clamp = Math.max(-1, Math.min(1, t));
-      r.style.setProperty('--row-rx', (clamp * 5).toFixed(2) + 'deg');
-      r.style.setProperty('--row-z', (-Math.abs(clamp) * 26).toFixed(1) + 'px');
-    });
+      var t = (mid - vh / 2) / (vh / 2);
+      var c = Math.max(-1, Math.min(1, t));
+      var a = Math.abs(c);
+      var mode = row.getAttribute('data-motion') || 'rack';
+      var rx = 0, ry = 0, rz = 0, z = 0, sc = 1;
+      if (mode === 'tip') { rx = -c * 7.5; rz = c * 0.8; z = -a * 10; sc = 1 - a * 0.012; }
+      else if (mode === 'dolly') { z = -a * 95; sc = 1 - a * 0.035; rx = c * 1.5; }
+      else if (mode === 'twist') { ry = c * 7; rx = c * 2.2; z = -a * 42; rz = c * 0.5; }
+      else { rx = c * 5; z = -a * 26; }
+      row.style.setProperty('--row-rx', rx.toFixed(2) + 'deg');
+      row.style.setProperty('--row-ry', ry.toFixed(2) + 'deg');
+      row.style.setProperty('--row-rz', rz.toFixed(2) + 'deg');
+      row.style.setProperty('--row-z', z.toFixed(1) + 'px');
+      row.style.setProperty('--row-sc', sc.toFixed(3));
+    }
 
     // posters: depth follows where the card sits against the middle of the screen.
     // Inside a shelf the swing is sideways (the row reads as a rack you walk past);

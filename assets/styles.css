@@ -299,9 +299,32 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
   backface-visibility: hidden;
 }
 .row {
-  transform: perspective(1400px) rotateX(var(--row-rx, 0deg)) translateZ(var(--row-z, 0px));
-  transform-origin: 50% 0;
+  transform: perspective(1400px) rotateX(var(--row-rx, 0deg)) rotateY(var(--row-ry, 0deg))
+             rotateZ(var(--row-rz, 0deg)) translateZ(var(--row-z, 0px)) scale(var(--row-sc, 1));
+  transform-origin: 50% 40%;
+  transition: transform .12s linear;
 }
+html.is-scrolling .row { transition: none; }
+
+/* ---------- depth field: a real perspective volume behind the content ---------- */
+#depth { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; }
+@media (prefers-reduced-motion: reduce) { #depth { display: none; } }
+
+/* ---------- sound toggle ---------- */
+.sfx-toggle {
+  position: fixed; inset-inline-start: 14px; bottom: 14px; z-index: 70;
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(8, 8, 11, .8); color: var(--ink);
+  font: 700 12.5px/1 var(--font-body); backdrop-filter: blur(10px);
+  cursor: pointer; opacity: .8; transition: opacity .2s, border-color .2s;
+}
+.sfx-toggle:hover { opacity: 1; border-color: rgba(255, 43, 43, .6); }
+.sfx-toggle__icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); position: relative; flex: 0 0 auto; }
+.sfx-toggle.is-on .sfx-toggle__icon { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 43, 43, .16); }
+.sfx-toggle.is-on .sfx-toggle__icon::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+.sfx-toggle:not(.is-on) .sfx-toggle__icon::after { content: ''; position: absolute; inset-inline-start: -5px; top: 50%; width: 20px; height: 2px; background: var(--muted); transform: rotate(-45deg); }
+@media (max-width: 560px) { .sfx-toggle { padding: 7px 10px; font-size: 11.5px; bottom: 10px; inset-inline-start: 10px; } }
 /* while the page is moving the transforms are per-frame: drop the hover easing
    so a scroll never drags a smear behind it */
 html.is-scrolling .card { transition: box-shadow .22s, border-color .22s; }
@@ -489,3 +512,41 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
 .review-item { max-width: 860px; margin: 0 0 38px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
 .review-item h2 { font-size: clamp(19px, 2.4vw, 26px); margin-bottom: 6px; }
 .review-item .trailer { margin: 14px 0 12px; }
+
+
+/* ---------- heavier atmosphere (14 Dec) ---------- */
+/* the hero gets a cold vignette and a slow red breath at its base */
+.hero__body, .hero__cta, .hero__title { position: relative; z-index: 2; }
+.hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, .62) 100%),
+    linear-gradient(to top, rgba(255, 43, 43, .10), rgba(255, 43, 43, 0) 42%);
+  animation: heroBreath 9s ease-in-out infinite;
+}
+@keyframes heroBreath { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero::after { animation: none; } }
+
+/* the primary button carries a slow red pulse, like something breathing under it */
+.btn--primary { animation: btnPulse 3.4s ease-in-out infinite; }
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 8px 28px rgba(255, 43, 43, .24); }
+  50% { box-shadow: 0 10px 40px rgba(255, 43, 43, .52); }
+}
+@media (prefers-reduced-motion: reduce) { .btn--primary { animation: none; } }
+
+/* a thin red light drags across a section head when it arrives */
+.row__head.is-in .row__title::after,
+.section-head.is-in .row__title::after {
+  content: ''; display: block; height: 2px; margin-top: 10px; width: 100%;
+  background: linear-gradient(90deg, rgba(255, 43, 43, .0), rgba(255, 43, 43, .75), rgba(255, 43, 43, 0));
+  animation: headSweep 1.5s var(--ease-out-expo) both;
+}
+@keyframes headSweep { from { transform: scaleX(.08); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+/* cards sitting under the 3D field read better with a hair more contrast */
+.card { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+
+/* the film's own player: a file or a direct video link plays in place */
+.player--native { background: #000; }
+.player--native video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
