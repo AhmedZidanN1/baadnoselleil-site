@@ -479,6 +479,9 @@
   c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
   var ctx = c.getContext('2d');
+  // offscreen copy used by the light warp; created before size() runs
+  var oc = document.createElement('canvas');
+  var octx = oc.getContext('2d');
   var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
   function size() {
     W = window.innerWidth; H = window.innerHeight;
@@ -492,8 +495,6 @@
   window.addEventListener('resize', size);
 
   var cur = null;
-  var oc = document.createElement('canvas');
-  var octx = oc.getContext('2d');
 
   // the two plates are rendered offline (tools/make-apparitions.py): a real skull photograph,
   // graded and sunk in shadow, and the pale mask. Drawn small, dim, and dissolving.
