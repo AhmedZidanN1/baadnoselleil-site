@@ -1,5 +1,1 @@
-{
- "test-roundtrip-check": {
-  "hook": "roundtrip probe"
- }
-}
+{}
