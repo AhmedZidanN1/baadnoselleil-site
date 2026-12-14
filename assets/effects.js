@@ -132,6 +132,7 @@
   // A pale figure drawn as a stack of soft ellipses: head, shoulders, a trailing body
   // that frays at the bottom. It drifts across, never quite in focus.
   function spawnWisp() {
+    return;   // retired in favour of the mask/skull apparitions
     if (wisps.length > 2) return;
     var dir = Math.random() < 0.5 ? 1 : -1;
     wisps.push({
@@ -373,15 +374,11 @@
 
   // a spectre now and then, never in a burst: it drifts past, fades, and the page
   // stays quiet until the next one
-  (function ghosts() {
-    setTimeout(function () {
-      if (document.visibilityState === 'visible') spawnWisp();
-      ghosts();
-    }, rand(9000, 17000));
-  })();
+  // the old drifting wisps are retired: the apparition layer owns ghosts now
+
 
   // a first impression on arrival: one drip line across the top, one wisp
-  setTimeout(spawnWisp, 1600);
+
 
   // ---------- varied reveal: every element gets its own entrance ----------
   // A shuffled bag of motions, so a page never shows the same entrance twice in a row.
