@@ -487,28 +487,58 @@
   function mask(x, y, s, a) {
     ctx.save();
     ctx.translate(x, y);
-    var g = ctx.createRadialGradient(0, -s * 0.1, s * 0.1, 0, 0, s * 0.75);
-    g.addColorStop(0, 'rgba(246,244,238,' + (a * 0.95) + ')');
-    g.addColorStop(0.65, 'rgba(214,212,206,' + (a * 0.7) + ')');
-    g.addColorStop(1, 'rgba(180,178,172,0)');
-    ctx.fillStyle = g;
+    // the shape: wide forehead, hollow cheeks, a long tapering chin
+    function face(sc) {
+      ctx.beginPath();
+      ctx.moveTo(0, -0.62 * sc);
+      ctx.bezierCurveTo(0.24 * sc, -0.60 * sc, 0.36 * sc, -0.34 * sc, 0.34 * sc, -0.02 * sc);
+      ctx.bezierCurveTo(0.32 * sc, 0.24 * sc, 0.16 * sc, 0.48 * sc, 0.05 * sc, 0.64 * sc);
+      ctx.bezierCurveTo(0.02 * sc, 0.68 * sc, -0.02 * sc, 0.68 * sc, -0.05 * sc, 0.64 * sc);
+      ctx.bezierCurveTo(-0.16 * sc, 0.48 * sc, -0.32 * sc, 0.24 * sc, -0.34 * sc, -0.02 * sc);
+      ctx.bezierCurveTo(-0.36 * sc, -0.34 * sc, -0.24 * sc, -0.60 * sc, 0, -0.62 * sc);
+      ctx.closePath();
+    }
+    // a shadow behind it so the face surfaces out of the dark instead of sitting on top
+    var halo = ctx.createRadialGradient(0, 0, s * 0.12, 0, 0, s * 0.95);
+    halo.addColorStop(0, 'rgba(0,0,0,' + (a * 0.55) + ')');
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.ellipse(0, 0, s * 0.36, s * 0.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, s * 0.02, s * 0.9, s * 1.0, 0, 0, Math.PI * 2);
     ctx.fill();
-    // hollow eyes, tilted
-    ctx.fillStyle = 'rgba(6,4,6,' + (a * 0.95) + ')';
+    // the pale rubber
+    var g = ctx.createRadialGradient(-s * 0.08, -s * 0.18, s * 0.06, 0, s * 0.05, s * 0.8);
+    g.addColorStop(0, 'rgba(238,234,226,' + (a * 0.9) + ')');
+    g.addColorStop(0.55, 'rgba(196,192,184,' + (a * 0.62) + ')');
+    g.addColorStop(1, 'rgba(120,116,110,' + (a * 0.18) + ')');
+    ctx.fillStyle = g;
+    face(s); ctx.fill();
+    // shadow down the sides of the face
+    ctx.save(); face(s); ctx.clip();
+    var sh = ctx.createLinearGradient(-s * 0.34, 0, s * 0.34, 0);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (a * 0.5) + ')');
+    sh.addColorStop(0.3, 'rgba(0,0,0,0)');
+    sh.addColorStop(0.7, 'rgba(0,0,0,0)');
+    sh.addColorStop(1, 'rgba(0,0,0,' + (a * 0.5) + ')');
+    ctx.fillStyle = sh; ctx.fillRect(-s * 0.4, -s * 0.7, s * 0.8, s * 1.4);
+    ctx.restore();
+    // hollow, tilted eyes
+    ctx.fillStyle = 'rgba(3,2,4,' + (a * 0.96) + ')';
     [-1, 1].forEach(function (k) {
       ctx.save();
-      ctx.translate(k * s * 0.15, -s * 0.1);
-      ctx.rotate(k * 0.42);
+      ctx.translate(k * s * 0.145, -s * 0.13);
+      ctx.rotate(k * 0.5);
       ctx.beginPath();
-      ctx.ellipse(0, 0, s * 0.1, s * 0.055, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, s * 0.105, s * 0.052, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     });
-    // open mouth
+    // the scream: a long open mouth
     ctx.beginPath();
-    ctx.ellipse(0, s * 0.26, s * 0.075, s * 0.15, 0, 0, Math.PI * 2);
+    ctx.moveTo(-s * 0.055, s * 0.2);
+    ctx.bezierCurveTo(-s * 0.09, s * 0.34, -s * 0.07, s * 0.46, 0, s * 0.47);
+    ctx.bezierCurveTo(s * 0.07, s * 0.46, s * 0.09, s * 0.34, s * 0.055, s * 0.2);
+    ctx.closePath();
     ctx.fill();
     ctx.restore();
   }
@@ -560,9 +590,9 @@
     cur = {
       kind: kind,
       x: W / 2 + side * Math.min(W * 0.3, 340),
-      y: H * (0.3 + Math.random() * 0.1),
-      s: Math.min(W, H) * (kind === 'mask' ? 0.42 : 0.3),
-      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.72 : 0.62,
+      y: H * (0.46 + Math.random() * 0.16),
+      s: Math.min(W, H) * (kind === 'mask' ? 0.34 : 0.26),
+      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.5 : 0.55,
     };
   }
 
