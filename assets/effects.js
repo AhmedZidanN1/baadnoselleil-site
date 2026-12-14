@@ -546,7 +546,7 @@
       kind: kind,
       x: x,
       y: y,
-      s: Math.min(W, H) * 0.115,
+      s: Math.min(W, H) * 0.135,
       t: 0, ttl: 11000 + Math.random() * 2500, peak: kind === 'mask' ? 0.34 : 0.30,
     };
     document.dispatchEvent(new CustomEvent('bnl:moment', {
