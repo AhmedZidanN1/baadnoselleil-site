@@ -779,3 +779,37 @@ body.cat-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hero__title, .section-head h2.is-in, .hero__body.is-in h1, .cat__title.is-in, .mv__title.is-in { animation: none; }
 }
+
+/* ============ blood on headings and artwork, falling from the bottom edge ============ */
+.drip-host { position: relative; }
+.drip-edge { position: absolute; inset-inline: 0; top: 100%; height: 0; pointer-events: none; z-index: 3; }
+.drip {
+  position: absolute; top: 0; display: block; height: 0;
+  background: linear-gradient(to bottom, rgba(122, 4, 10, 0.92), rgba(150, 8, 14, 0.72));
+  border-radius: 0 0 3px 3px;
+  animation: dripDown var(--d, 4.5s) cubic-bezier(.3, .1, .6, 1) var(--delay, 0s) forwards;
+}
+.drip::after {
+  content: ''; position: absolute; left: 50%; bottom: -4px; width: 7px; height: 8px;
+  transform: translateX(-50%); border-radius: 50% 50% 46% 46%;
+  background: rgba(140, 6, 12, 0.95);
+  box-shadow: 0 0 6px rgba(140, 6, 12, 0.5);
+}
+@keyframes dripDown {
+  0% { height: 0; opacity: 0 }
+  10% { opacity: .95 }
+  100% { height: var(--h, 26px); opacity: .9 }
+}
+.card.drip-host, .cat-card.drip-host { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .drip-edge { display: none; } }
+
+/* scroll-driven mood shifts: one at a time, never two together */
+body.fx-flicker main { animation: fxFlicker .26s steps(2, end) 1; }
+@keyframes fxFlicker { 0%, 100% { filter: brightness(1) } 40% { filter: brightness(.72) contrast(1.08) } 70% { filter: brightness(1.05) } }
+body.fx-pulse::after {
+  content: ''; position: fixed; inset: 0; z-index: 45; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(0, 0, 0, .62) 100%);
+  animation: fxPulse 1.4s ease-in-out 1 both;
+}
+@keyframes fxPulse { 0% { opacity: 0 } 35% { opacity: 1 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { body.fx-flicker main { animation: none } body.fx-pulse::after { display: none } }

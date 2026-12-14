@@ -53,9 +53,16 @@
     }
     return list;
   }
+  var SPECIAL = [];   // children's giggles: low, occasional, never on every scroll
+  var specialBag = [];
+  function isSpecial(n) { return n.indexOf('laughchild-') === 0 || n.indexOf('laughdark-') === 0; }
   function nextCue() {
-    if (!bag.length) bag = shuffle(NAMES.slice());
+    if (!bag.length) bag = shuffle(NAMES.filter(function (n) { return !isSpecial(n); }));
     return bag.pop();
+  }
+  function nextSpecial() {
+    if (!specialBag.length) specialBag = shuffle(NAMES.filter(isSpecial));
+    return specialBag.pop();
   }
 
   function load() {
@@ -104,6 +111,8 @@
     if (strength === 'whisper') {
       var w = NAMES.filter(function (n) { return n.indexOf('whisper') === 0 && n !== lastName; });
       name = w.length ? w[Math.floor(Math.random() * w.length)] : nextCue();
+    } else if (Math.random() < 0.16 && NAMES.some(isSpecial)) {
+      name = nextSpecial();   // a child's giggle now and then, out of nowhere
     } else {
       name = nextCue();
     }

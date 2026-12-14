@@ -141,7 +141,7 @@
       v: rand(0.35, 1.15),
       h: rand(220, 430),
       a: 0,
-      peak: rand(0.12, 0.24),
+      peak: rand(0.09, 0.17),
       life: 0,
       ttl: rand(5200, 9000),
       tint: pick(['236,240,255', '214,228,255', '255,236,236']),
@@ -338,6 +338,20 @@
   }
   requestAnimationFrame(frame);
 
+  var scrollBag = [];
+  // a one-frame dip in brightness, like a bad print
+  function flicker() {
+    if (document.body.classList.contains('fx-flicker')) return;
+    document.body.classList.add('fx-flicker');
+    setTimeout(function () { document.body.classList.remove('fx-flicker'); }, 260);
+  }
+  // the edges darken and release
+  function pulse() {
+    if (document.body.classList.contains('fx-pulse')) return;
+    document.body.classList.add('fx-pulse');
+    setTimeout(function () { document.body.classList.remove('fx-pulse'); }, 1400);
+  }
+
   // ---------- scroll drives it ----------
   window.addEventListener('scroll', function () {
     var y = window.scrollY || 0;
@@ -345,14 +359,27 @@
     lastScroll = y;
     scrollEnergy += dy * 0.25;
     if (scrollEnergy > 9) {
-      // one drip on the top edge, and only now and then a small splat, so the page
-      // reads as a horror film rather than a mess
-      spawnDrip(null, Math.min(1.2, scrollEnergy / 60));
-      if (Math.random() < 0.1) spawnSplat(rand(W * 0.12, W * 0.88), rand(H * 0.15, H * 0.85), rand(0.7, 1.4));
-      if (Math.random() < 0.05) spawnFace();
-      if (Math.random() < 0.09) spawnWisp();
+      // each scroll gets a different effect than the one before it: the bag is
+      // shuffled, so nothing repeats until the whole set has been used
+      if (!scrollBag.length) scrollBag = bag(['drip', 'splat', 'ghost', 'face', 'flicker', 'pulse']);
+      var pickFx = scrollBag.pop();
+      if (pickFx === 'drip') spawnDrip(null, Math.min(1.1, scrollEnergy / 60));
+      else if (pickFx === 'splat') spawnSplat(rand(W * 0.14, W * 0.86), rand(H * 0.18, H * 0.82), rand(0.7, 1.3));
+      else if (pickFx === 'ghost') spawnWisp();
+      else if (pickFx === 'face') spawnFace();
+      else if (pickFx === 'flicker') flicker();
+      else pulse();
     }
   }, { passive: true });
+
+  // a spectre now and then, never in a burst: it drifts past, fades, and the page
+  // stays quiet until the next one
+  (function ghosts() {
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') spawnWisp();
+      ghosts();
+    }, rand(9000, 17000));
+  })();
 
   // a first impression on arrival: one drip line across the top, one wisp
   spawnSplat(rand(W * 0.3, W * 0.7), rand(H * 0.3, H * 0.55), 0.9);
@@ -381,4 +408,61 @@
     var grid = document.querySelector('[data-cat-grid]');
     if (grid) mo.observe(grid, { childList: true });
   }
+})();
+
+
+// ---------- blood that runs down from the bottom of a heading or a poster ----------
+// The brief: real, slow, dripping blood on the titles and the artwork, falling from the
+// bottom edge (not raining from the top of the page), and only on a few elements so it
+// reads as horror rather than decoration.
+(function () {
+  if (!('querySelectorAll' in document)) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function wet(el) {
+    if (!el || el.dataset.wet === '1') return;
+    el.dataset.wet = '1';
+    if (getComputedStyle(el).position === 'static') el.classList.add('drip-host');
+    var edge = document.createElement('span');
+    edge.className = 'drip-edge';
+    edge.setAttribute('aria-hidden', 'true');
+    var n = el.matches('.card, .cat-card, .feature__poster, .mv__poster') ? 1 : Math.round(rnd(2, 4));
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('i');
+      d.className = 'drip';
+      d.style.left = rnd(8, 88).toFixed(1) + '%';
+      d.style.width = rnd(1.8, 3.6).toFixed(1) + 'px';
+      d.style.setProperty('--h', rnd(14, 44).toFixed(0) + 'px');
+      d.style.setProperty('--d', rnd(3.2, 7.5).toFixed(1) + 's');
+      d.style.setProperty('--delay', rnd(0, 2.4).toFixed(1) + 's');
+      edge.appendChild(d);
+    }
+    el.appendChild(edge);
+  }
+
+  var titles = '.hero__title, .section-head h2, .cat__title, .mv__title, .doc h1';
+  var art = '.card, .cat-card, .mv__poster, .feature__poster';
+
+  function scan() {
+    Array.prototype.forEach.call(document.querySelectorAll(titles), wet);
+    var posters = document.querySelectorAll(art + ':not([data-wet])');
+    Array.prototype.forEach.call(posters, function (el) {
+      // one poster in three carries blood, so a row never turns into a wall of red
+      if (Math.random() < 0.34) wet(el);
+      else el.dataset.wet = '1';
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) wet(e.target); });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(document.querySelectorAll(titles), function (el) { io.observe(el); });
+  }
+  scan();
+  // the grid keeps growing as the catalogue scrolls
+  new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true });
 })();
