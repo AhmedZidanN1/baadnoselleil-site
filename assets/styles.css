@@ -722,11 +722,11 @@ body.cat-open { overflow: hidden; }
 .cat-drawer__poster { width: 100%; border-radius: 12px; display: block; }
 .cat-drawer__title { margin: 0 0 4px; font-size: clamp(20px, 3vw, 30px); text-align: right; padding-inline-end: 44px; line-height: 1.25; }
 .cat-drawer__sub { margin: 0 0 8px; color: #b9b9c6; font-size: 16px; text-align: right; }
-.cat-drawer__meta { margin: 0 0 12px; color: #ff8f8f; font-size: 13px; }
-.cat-drawer__story { line-height: 1.9; color: #dcdce6; margin: 0 0 16px; }
+.cat-drawer__meta { margin: 0 0 12px; color: #ff8f8f; font-size: 13px; text-align: right; }
+.cat-drawer__story { line-height: 1.9; color: #dcdce6; margin: 0 0 16px; text-align: right; }
 .cat-drawer__story[data-lang="none"] { color: #8b8b98; }
-.cat-drawer__where { font-size: 13px; color: #9c9cab; margin: 0 0 8px; }
-.cat-drawer__links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cat-drawer__where { font-size: 13px; color: #9c9cab; margin: 0 0 8px; text-align: right; }
+.cat-drawer__links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; justify-content: flex-start; }
 .cat-drawer__share { margin: 0 0 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); color: #f2ece0; font-family: inherit; font-size: 14px; cursor: pointer; }
 .cat-drawer__share:hover { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.38); }
 .cat-drawer__share-note { font-size: 13px; color: #9be3a8; margin: 0 0 12px; }
