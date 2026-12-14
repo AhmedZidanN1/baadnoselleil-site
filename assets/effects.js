@@ -534,19 +534,22 @@
       return false;
     }
     var spots = [
-      [W * 0.08, H * 0.86], [W * 0.92, H * 0.86],
-      [W * 0.06, H * 0.55], [W * 0.94, H * 0.55],
-      [W * 0.08, H * 0.30], [W * 0.92, H * 0.30]
+      [W * 0.07, H * 0.84], [W * 0.93, H * 0.84],
+      [W * 0.05, H * 0.62], [W * 0.95, H * 0.62],
+      [W * 0.05, H * 0.36], [W * 0.95, H * 0.36],
+      [W * 0.10, H * 0.90], [W * 0.90, H * 0.90]
     ];
     var pickSpot = spots.filter(function (p) { return !blocked(p[0], p[1]); });
-    var spot = pickSpot.length ? pickSpot[(Math.random() * pickSpot.length) | 0] : spots[0];
+    // nothing safe on this screen right now: stay away entirely rather than sit on content
+    if (!pickSpot.length) return;
+    var spot = pickSpot[(Math.random() * pickSpot.length) | 0];
     var x = spot[0];
     var y = spot[1];
     cur = {
       kind: kind,
       x: x,
       y: y,
-      s: Math.min(W, H) * 0.135,
+      s: Math.min(W, H) * (kind === 'mask' ? 0.20 : 0.16),
       t: 0, ttl: 11000 + Math.random() * 2500, peak: kind === 'mask' ? 0.34 : 0.30,
     };
     document.dispatchEvent(new CustomEvent('bnl:moment', {
