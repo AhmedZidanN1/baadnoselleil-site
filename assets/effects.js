@@ -524,7 +524,8 @@
       var el = document.elementFromPoint(px, py);
       if (!el || el.closest('.apparition-layer')) el = document.elementFromPoint(px, py);
       if (!el) return true;
-      if (el.closest('h1, h2, h3, p, a, button, li, .own-card, .card, .cat-card, img')) return true;
+      if (el.closest('h1, h2, h3, p, a, button, li, .own-card, .card, .cat-card, img, iframe')) return true;
+      if (el.closest('[class*=ad-], [id*=ad-], [class*=ads], [data-ad]')) return true;
       var boxes = document.querySelectorAll('h1, h2, h3, .own__title, .own__lead');
       for (var i = 0; i < boxes.length; i++) {
         var r = boxes[i].getBoundingClientRect();
@@ -543,8 +544,9 @@
     // nothing safe on this screen right now: stay away entirely rather than sit on content
     if (!pickSpot.length) return;
     var spot = pickSpot[(Math.random() * pickSpot.length) | 0];
-    var x = spot[0];
-    var y = spot[1];
+    var halfW = Math.min(W, H) * 0.10 + 10;
+    var x = Math.max(halfW, Math.min(W - halfW, spot[0]));
+    var y = Math.max(120, Math.min(H - 140, spot[1]));
     cur = {
       kind: kind,
       x: x,
