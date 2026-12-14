@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم بعد نص الليل</title>
+<style>
+  :root {
+    --bg: #08080b; --panel: #101016; --panel2: #17171f; --line: #26262f;
+    --ink: #f6f6f8; --muted: #9b9baa; --accent: #ff2b2b; --ok: #37d67a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh;
+    font-family: 'Noto Sans Arabic', system-ui, sans-serif; font-size: 15px;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; padding: 14px 22px;
+    border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5;
+    background: rgba(8, 8, 11, .94); backdrop-filter: blur(10px);
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 800; }
+  header .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  header .spacer { flex: 1; }
+  header .stat { color: var(--muted); font-size: 13px; }
+  .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 0; height: calc(100vh - 58px); }
+  .side { border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .search { padding: 12px; border-bottom: 1px solid var(--line); }
+  .search input {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel2); color: var(--ink); font: inherit; outline: none;
+  }
+  .search input:focus { border-color: rgba(255,43,43,.6); }
+  .list { overflow: auto; flex: 1; }
+  .row {
+    display: flex; gap: 10px; align-items: center; padding: 9px 12px; cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .row:hover { background: var(--panel2); }
+  .row.is-on { background: rgba(255,43,43,.1); box-shadow: inset 3px 0 0 var(--accent); }
+  .row img { width: 34px; height: 51px; object-fit: cover; border-radius: 6px; background: #000; }
+  .row .t { font-size: 13px; line-height: 1.35; }
+  .row .m { font-size: 11px; color: var(--muted); }
+  .row .badge { font-size: 10px; padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,.08); }
+  .row .badge.pub { background: rgba(55,214,122,.16); color: var(--ok); }
+  .main { overflow: auto; padding: 22px; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+  form .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: inherit; outline: none; resize: vertical;
+  }
+  input[type=text]:focus, textarea:focus { border-color: rgba(255,43,43,.6); }
+  .full { grid-column: 1 / -1; }
+  .bar {
+    display: flex; gap: 12px; align-items: center; margin-top: 18px;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  button {
+    font: inherit; font-weight: 700; padding: 11px 20px; border-radius: 10px; border: 0;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  button.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .toast {
+    position: fixed; inset-inline-end: 22px; bottom: 22px; max-width: 460px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font-size: 13px; line-height: 1.6; display: none; z-index: 20;
+  }
+  .toast.on { display: block; }
+  .toast.ok { border-color: rgba(55,214,122,.5); }
+  .toast.bad { border-color: rgba(255,43,43,.6); }
+  .toast a { color: var(--accent); }
+  .history { margin-top: 22px; font-size: 12px; color: var(--muted); }
+  /* a phone has one column: the list on top, the editor under it, nothing squeezed */
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; height: auto; }
+    .side { border-inline-end: 0; border-bottom: 1px solid var(--line); max-height: 44vh; }
+    .main { padding: 16px; }
+    form .grid { grid-template-columns: 1fr; }
+    header { flex-wrap: wrap; gap: 10px; }
+    header .stat { font-size: 12px; }
+    button { width: 100%; }
+    .bar { flex-wrap: wrap; }
+  }
+  .history code { color: var(--ink); }
+  .toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot"></span>
+  <h1>لوحة تحكم بعد نص الليل</h1>
+  <span class="spacer"></span>
+  <button type="button" class="ghost" id="rowsBtn" style="padding:7px 14px;font-size:13px">عناوين الأقسام</button>
+  <span class="stat" id="stat">…</span>
+</header>
+
+<div class="wrap">
+  <div class="side">
+    <div class="search"><input id="q" type="search" placeholder="دوّر بالاسم أو السنة…" autocomplete="off"></div>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="main" id="main"><div class="empty">اختار فيلم من القائمة عشان تعدّل كل تفاصيله.</div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let STATE = { films: [], edits: {}, lastCommits: [] };
+let current = null;
+let pendingPoster = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function toast(msg, kind = '') {
+  const t = $('#toast');
+  t.className = 'toast on ' + kind;
+  t.innerHTML = msg;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = 'toast'; }, 9000);
+}
+
+async function load() {
+  const r = await fetch('/api/state');
+  STATE = await r.json();
+  $('#stat').textContent = STATE.films.length + ' فيلم · ' + STATE.lastCommits.length + ' كوميت';
+  renderList();
+  if (current) {
+    const again = STATE.films.find((f) => f.slug === current);
+    if (again) openFilm(again.slug);
+  }
+}
+
+function renderList() {
+  const q = ($('#q').value || '').trim().toLowerCase();
+  const rows = STATE.films.filter((f) =>
+    !q || (f.title + ' ' + f.titleOriginal + ' ' + f.slug + ' ' + f.year).toLowerCase().includes(q));
+  $('#list').innerHTML = rows.map((f) => {
+    const edited = Object.keys(f.edits || {}).length > 0;
+    return `<div class="row${f.slug === current ? ' is-on' : ''}" data-slug="${esc(f.slug)}">
+      <img src="${esc(f.poster || '/assets/thumbs/' + f.slug + '.jpg')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div>
+        <div class="t">${esc(f.titleOriginal || f.title)}</div>
+        <div class="m">${f.year || '—'} · ${esc((f.genres || []).join(' · '))}</div>
+      </div>
+      <span class="spacer" style="flex:1"></span>
+      ${f.playable ? '<span class="badge pub">بيتشغّل</span>' : '<span class="badge">مش بيتشغّل</span>'}
+      ${edited ? '<span class="badge">معدّل</span>' : ''}
+    </div>`;
+  }).join('') || '<div class="empty">مفيش نتايج.</div>';
+
+  $('#list').querySelectorAll('.row').forEach((el) => {
+    el.addEventListener('click', () => openFilm(el.dataset.slug));
+  });
+}
+
+function openFilm(slug) {
+  current = slug;
+  const f = STATE.films.find((x) => x.slug === slug);
+  if (!f) return;
+  renderList();
+  const e = f.edits || {};
+  const v = (k) => esc(e[k] !== undefined ? e[k] : (f[k] || ''));
+  $('#main').innerHTML = `
+    <form id="form">
+      <div class="grid">
+        <div class="full"><label>الاسم على الموقع (عربي)</label><input type="text" name="title" value="${v('title')}"></div>
+        <div><label>الاسم الأصلي</label><input type="text" name="titleOriginal" value="${v('titleOriginal')}"></div>
+        <div><label>سنة الإصدار</label><input type="text" name="year" value="${esc(f.year || '')}" disabled></div>
+        <div class="full"><label>سطر التشويق (اللي تحت البوستر)</label><textarea name="hook" rows="2">${v('hook')}</textarea></div>
+        <div class="full"><label>الوصف / الملخص</label><textarea name="premise" rows="5">${v('premise')}</textarea></div>
+        <div class="full"><label>مسار البوستر</label><input type="text" name="poster" value="${v('poster')}"></div>
+        <div class="full"><label>استبدال البوستر بصورة (PNG أو JPG)</label><input type="file" id="posterFile" accept="image/*">
+          <div class="hint" id="posterNote"></div></div>
+        <div class="full"><label>لينك الفيديو (mp4 / webm مباشر أو لينك تضمين)</label><input type="text" name="videoUrl" value="${v('videoUrl')}">
+          <div class="hint">mp4 أو webm بيتشغل بمشغل الموقع نفسه. لينك يوتيوب أو أرشيف بيتشغل كـiframe جوه الصفحة.</div></div>
+        <div class="full"><label>أو ارفع ملف الفيديو من جهازك</label><input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime,video/x-matroska">
+          <div class="hint" id="videoNote">${v('videoFile') ? 'الملف الحالي: ' + v('videoFile') : 'الحد الأقصى ١٥٠ ميجا للملف الواحد.'}</div></div>
+        <div><label>الترتيب داخل القسم (رقم أصغر = الأول)</label><input type="text" name="order" value="${esc(e.order !== undefined ? e.order : '')}"></div>
+        <div class="full"><label>لينك الريفيو على يوتيوب (فاضي = مفيش ريفيو)</label><input type="text" name="reviewUrl" value="${v('reviewUrl')}"></div>
+        <div class="full toggle"><input type="checkbox" id="hidden" ${e.hidden ? 'checked' : ''}><label for="hidden" style="margin:0">إخفاء الفيلم من الموقع</label></div>
+      </div>
+      <div class="bar">
+        <button type="submit" id="save">حفظ ونشر</button>
+        <button type="button" class="ghost" id="reset">رجّع القيم الأصلية</button>
+        <span class="hint">كل حفظ بيتعمل كوميت على الريبو، فمفيش تعديل بيضيع.</span>
+      </div>
+      <div class="history">آخر الكوميتات: ${STATE.lastCommits.map((c) => '<code>' + esc(c) + '</code>').join(' · ')}</div>
+    </form>`;
+
+  $('#form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    const fields = {};
+    for (const k of ['title', 'titleOriginal', 'hook', 'premise', 'poster', 'reviewUrl', 'order', 'videoUrl']) fields[k] = fd.get(k) || '';
+    fields.hidden = $('#hidden').checked;
+    if (pendingPoster) fields.posterData = pendingPoster;
+    if (pendingVideo) fields.videoData = pendingVideo;
+    $('#save').disabled = true;
+    $('#save').textContent = 'بيحفظ…';
+    try {
+      const r = await fetch('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug, fields }) });
+      const out = await r.json();
+      if (out.ok) {
+        toast('اتحفظ واتنشر · كوميت <code>' + esc(out.commit) + '</code><br><a href="' + out.live + '" target="_blank">' + out.live + '</a><br>' + esc(out.note || ''), 'ok');
+        await load();
+      } else {
+        toast('مش اتحفظ: ' + esc(out.error) + '<br><small>' + esc(out.detail || '') + '</small>', 'bad');
+      }
+    } catch (err) {
+      toast('مش اتحفظ: ' + esc(String(err)), 'bad');
+    } finally {
+      $('#save').disabled = false;
+      $('#save').textContent = 'حفظ ونشر';
+    }
+  });
+
+  pendingPoster = null;
+  pendingVideo = null;
+  $('#videoFile').addEventListener('change', (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (file.size > 150 * 1024 * 1024) { $('#videoNote').textContent = 'الملف أكبر من ١٥٠ ميجا — ارفعه على أرشيف أو استخدم لينك.'; return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      pendingVideo = String(fr.result);
+      $('#videoNote').textContent = 'الفيديو جاهز: ' + file.name + ' (' + Math.round(file.size / 1048576) + ' ميجا) — هيتحفظ مع الحفظ.';
+    };
+    fr.readAsDataURL(file);
+  });
+  $('#posterFile').addEventListener('change', (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      pendingPoster = String(fr.result);
+      $('#posterNote').textContent = 'الصورة جاهزة: ' + file.name + ' - هتتحفظ مع الحفظ';
+    };
+    fr.readAsDataURL(file);
+  });
+
+  $('#reset').addEventListener('click', async () => {
+    $('#save').disabled = true;
+    const r = await fetch('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug, fields: { title: '', titleOriginal: '', hook: '', premise: '', poster: '', reviewUrl: '', hidden: false } }) });
+    const out = await r.json();
+    toast(out.ok ? 'رجعت القيم الأصلية · كوميت <code>' + esc(out.commit) + '</code>' : 'فشل: ' + esc(out.error), out.ok ? 'ok' : 'bad');
+    $('#save').disabled = false;
+    await load();
+  });
+}
+
+function renderRows() {
+  const rows = STATE.rows || [];
+  if (!rows.length) return;
+  $('#main').innerHTML = `
+    <h2 style="font-size:16px;margin:0 0 4px">عناوين الأقسام</h2>
+    <p class="hint" style="margin:0 0 16px">غيّر عنوان أي قسم زي ما هو مكتوب على الموقع، والتغيير بيتنشر فورًا.</p>
+    ${rows.map((r) => `<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+        <input type="text" data-row="${esc(r.id)}" value="${esc(r.title)}" style="flex:1">
+        <button type="button" class="ghost" data-save="${esc(r.id)}">حفظ</button>
+      </div>`).join('')}
+    <p class="hint">اختار فيلم من القائمة على اليمين عشان تعدّل تفاصيله.</p>`;
+  $('#main').querySelectorAll('[data-save]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const id = b.dataset.save;
+      const title = $('#main').querySelector('[data-row="' + id + '"]').value;
+      b.disabled = true;
+      const r = await fetch('/api/rows', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, title }) });
+      const out = await r.json();
+      toast(out.ok ? 'اتحفظ عنوان القسم · كوميت <code>' + esc(out.commit) + '</code>' : 'فشل: ' + esc(out.error), out.ok ? 'ok' : 'bad');
+      b.disabled = false;
+      await load();
+    });
+  });
+}
+
+
+function renderAds() {
+  current = null;
+  const a = STATE.ads || {};
+  $('#main').innerHTML = `
+    <h2 style="font-size:16px;margin:0 0 4px">أكواد الإعلانات</h2>
+    <p class="hint" style="margin:0 0 16px">الصق كود Adsterra أو Monetag زي ما هو. الخانة الفاضية = مفيش إعلان في المكان ده خالص.</p>
+    <form id="adsForm">
+      <div class="grid">
+        <div class="full toggle"><input type="checkbox" id="adsOn" ${a.enabled ? 'checked' : ''}><label for="adsOn" style="margin:0">تشغيل الإعلانات على الموقع</label></div>
+        <div><label>عدد ثواني الإعلان قبل الفيلم</label><input type="text" id="adsWait" value="${esc(a.wait !== undefined ? a.wait : 5)}"></div>
+        <div class="full"><label>بانر عام (الرئيسية والتصفح وكل صفحة فيلم)</label><textarea id="adsBanner" rows="4" dir="ltr" placeholder="<script>…</script>">${esc(a.banner || '')}</textarea></div>
+        <div class="full"><label>بانر فوق المشغل في صفحة الفيلم</label><textarea id="adsFilm" rows="4" dir="ltr" placeholder="<script>…</script>">${esc(a.film || '')}</textarea></div>
+        <div class="full"><label>إعلان/انتقال عند الضغط على «شاهد الفيلم»</label><textarea id="adsInter" rows="4" dir="ltr" placeholder="<script>…</script>">${esc(a.interstitial || '')}</textarea></div>
+      </div>
+      <div class="bar">
+        <button type="submit" id="adsSave">حفظ ونشر</button>
+        <span class="hint">الحفظ بيبني الموقع وينشره زي أي تعديل تاني.</span>
+      </div>
+    </form>`;
+  $('#adsForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('#adsSave').disabled = true;
+    $('#adsSave').textContent = 'بيحفظ…';
+    try {
+      const payload = {
+        enabled: $('#adsOn').checked,
+        wait: $('#adsWait').value,
+        banner: $('#adsBanner').value,
+        film: $('#adsFilm').value,
+        interstitial: $('#adsInter').value,
+      };
+      const r = await fetch('/api/ads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const out = await r.json();
+      toast(out.ok ? 'الإعلانات اتحفظت واتنشرت · كوميت <code>' + esc(out.commit) + '</code>' : 'فشل: ' + esc(out.error) + '<br><small>' + esc(out.detail || '') + '</small>', out.ok ? 'ok' : 'bad');
+      if (out.ok) await load();
+    } catch (err) {
+      toast('فشل: ' + esc(String(err)), 'bad');
+    } finally {
+      $('#adsSave').disabled = false;
+      $('#adsSave').textContent = 'حفظ ونشر';
+    }
+  });
+}
+
+$('#adsBtn').addEventListener('click', () => { renderAds(); });
+
+$('#rowsBtn').addEventListener('click', () => { current = null; history.replaceState(null, '', ' '); renderList(); renderRows(); });
+
+$('#q').addEventListener('input', renderList);
+load().then(() => { const h = location.hash.slice(1); if (h) openFilm(h); else renderRows(); });
+</script>
+</body>
+</html>
