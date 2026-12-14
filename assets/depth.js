@@ -1,6 +1,6 @@
 // 3D depth field for بعد نص الليل.
 // A fixed canvas behind the content holds a real perspective field: dust motes,
-// red embers and the occasional pair of eyes. Scroll pushes the field toward the
+// nothing but neutral dust. Scroll pushes the field toward the
 // viewer (z shrinks), so the page reads as a volume you move through, not a flat
 // sheet. One rAF loop, sleeping when nothing moves, off under reduced motion.
 (function () {
@@ -96,7 +96,7 @@
       var sy = cy + p.y * s * 0.42;
       if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) continue;
       var depth = 1 - (p.z - ZNEAR) / (ZFAR - ZNEAR); // 0 far, 1 near
-      if (p.kind === 'mote') {
+      if (true) {
         var r = Math.max(0.35, 2.6 * s * 0.55);
         ctx.fillStyle = 'rgba(210,206,200,' + (0.05 + depth * 0.30).toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.2832); ctx.fill();
