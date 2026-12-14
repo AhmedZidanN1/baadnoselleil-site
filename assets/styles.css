@@ -560,6 +560,8 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
   border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .02);
   overflow: hidden;
 }
+.ad-slot--header { margin: 84px auto 12px; min-height: 90px; }
+.ad-slot--header + .hero .hero__body { padding-top: clamp(18px, 3vh, 34px); }
 .ad-slot__tag { font-size: 10px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
 .ad-slot iframe, .ad-slot img { max-width: 100%; }
 
