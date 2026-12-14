@@ -88,7 +88,7 @@
   var edge = [];
   function seedEdge() {
     edge = [];
-    var n = Math.max(9, Math.round(W / 90));
+    var n = 0;   // no blood along the top edge: the drips live on the titles and posters now
     for (var i = 0; i < n; i++) {
       edge.push({
         x: (i + rand(0.1, 0.9)) * (W / n),
@@ -361,10 +361,9 @@
     if (scrollEnergy > 9) {
       // each scroll gets a different effect than the one before it: the bag is
       // shuffled, so nothing repeats until the whole set has been used
-      if (!scrollBag.length) scrollBag = bag(['drip', 'splat', 'ghost', 'face', 'flicker', 'pulse']);
+      if (!scrollBag.length) scrollBag = bag(['splat', 'ghost', 'face', 'flicker', 'pulse']);
       var pickFx = scrollBag.pop();
-      if (pickFx === 'drip') spawnDrip(null, Math.min(1.1, scrollEnergy / 60));
-      else if (pickFx === 'splat') spawnSplat(rand(W * 0.14, W * 0.86), rand(H * 0.18, H * 0.82), rand(0.7, 1.3));
+      if (pickFx === 'splat') spawnSplat(rand(W * 0.14, W * 0.86), rand(H * 0.18, H * 0.82), rand(0.7, 1.3));
       else if (pickFx === 'ghost') spawnWisp();
       else if (pickFx === 'face') spawnFace();
       else if (pickFx === 'flicker') flicker();
@@ -382,9 +381,7 @@
   })();
 
   // a first impression on arrival: one drip line across the top, one wisp
-  spawnSplat(rand(W * 0.3, W * 0.7), rand(H * 0.3, H * 0.55), 0.9);
   setTimeout(spawnWisp, 1600);
-  setTimeout(function () { for (var i = 0; i < 2; i++) spawnDrip(rand(W * 0.15, W * 0.85), 0.7); }, 900);
 
   // ---------- varied reveal: every element gets its own entrance ----------
   // A shuffled bag of motions, so a page never shows the same entrance twice in a row.
@@ -435,7 +432,7 @@
       d.className = 'drip';
       d.style.left = rnd(8, 88).toFixed(1) + '%';
       d.style.width = rnd(1.8, 3.6).toFixed(1) + 'px';
-      d.style.setProperty('--h', rnd(14, 44).toFixed(0) + 'px');
+      d.style.setProperty('--h', rnd(12, 30).toFixed(0) + 'px');
       d.style.setProperty('--d', rnd(3.2, 7.5).toFixed(1) + 's');
       d.style.setProperty('--delay', rnd(0, 2.4).toFixed(1) + 's');
       edge.appendChild(d);
