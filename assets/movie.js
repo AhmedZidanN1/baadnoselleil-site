@@ -30,7 +30,8 @@
     // The panel writes this file to the repo, so read the repo copy first and
     // fall back to the deployed one. A link he adds shows up without a rebuild.
     try {
-      const r = await fetch('https://raw.githubusercontent.com/AhmedZidanN1/baadnoselleil-site/main/data/watch-links.json', { cache: 'no-store' });
+      const bust = Math.floor(Date.now() / 60000);
+      const r = await fetch('https://raw.githubusercontent.com/AhmedZidanN1/baadnoselleil-site/main/data/watch-links.json?v=' + bust, { cache: 'no-store' });
       if (r.ok) return await r.json();
     } catch (e) {}
     try {

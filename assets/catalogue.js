@@ -189,7 +189,7 @@
     new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) render(); }, { rootMargin: '600px' }).observe(sentinel);
   }
 
-  fetch('data/catalogue.json', { cache: 'force-cache' })
+  fetch('data/catalogue.json')
     .then((r) => r.json())
     .then((d) => {
       state.films = d.films || [];
