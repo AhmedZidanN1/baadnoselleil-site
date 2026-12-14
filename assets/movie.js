@@ -111,9 +111,20 @@
           `<div class="mv__watch"><a class="btn btn--primary" href="${esc(url)}" target="_blank" rel="noopener">شاهد الفيلم</a></div>` +
           `<p class="mv__note">النسخة دي من قناة صاحب الحق على يوتيوب، ومتضمّنة هنا مش مستضافة عندنا.</p>`;
       } else {
+        // a legal where-to-watch destination: name the platform and say what it costs
+        const pv = (rec && rec.provider) || '';
+        const kind = (rec && rec.kind) || '';
+        const region = (rec && rec.region) || '';
+        const where = region === 'US' ? ' (متاح في أمريكا)' : '';
+        let label = 'شاهد الفيلم';
+        let note = 'لينك المشاهدة من مصدره الأصلي.';
+        if (pv && kind === 'free') { label = `شاهد على ${pv}`; note = `الفيلم متاح مجانًا على ${pv}${where}. الزرار بيفتح صفحته الرسمية.`; }
+        else if (pv && kind === 'ads') { label = `شاهد على ${pv}`; note = `الفيلم متاح مجانًا مع إعلانات على ${pv}${where}. الزرار بيفتح صفحته الرسمية.`; }
+        else if (pv && kind === 'sub') { label = `شاهد على ${pv}`; note = `الفيلم متاح على ${pv} بالاشتراك${where}. الزرار بيفتح صفحته الرسمية.`; }
+        else if (kind === 'rentbuy') { label = 'فين تشوفه'; note = 'مفيش مصدر مجاني دلوقتي. الزرار بيفتح صفحة بتوريك أقرب منصة قانونية (إيجار أو شراء).'; }
         watch.innerHTML =
-          `<div class="mv__watch"><a class="btn btn--primary" href="${esc(url)}" target="_blank" rel="noopener">شاهد الفيلم</a></div>` +
-          `<p class="mv__note">لينك المشاهدة من مصدره الأصلي.</p>`;
+          `<div class="mv__watch"><a class="btn btn--primary" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></div>` +
+          `<p class="mv__note">${esc(note)}</p>`;
       }
     } else {
       watch.innerHTML =
