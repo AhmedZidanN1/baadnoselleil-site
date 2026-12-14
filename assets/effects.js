@@ -518,11 +518,30 @@
 
   function spawn() {
     var kind = Math.random() < 0.55 ? 'mask' : 'skull';
-    // a dark corner, small and dim: it surfaces out of the shadow beside the hero,
-    // never over the middle of the frame and never across a title
-    var corner = Math.random() < 0.5 ? 0 : 1;
-    var x = corner ? W * 0.855 : W * 0.145;
-    var y = H * (0.20 + Math.random() * 0.10);
+    // a quiet corner, small and dim. A candidate point is rejected when any heading,
+    // paragraph, link or card sits under it, so it can never land on text.
+    function blocked(px, py) {
+      var el = document.elementFromPoint(px, py);
+      if (!el || el.closest('.apparition-layer')) el = document.elementFromPoint(px, py);
+      if (!el) return true;
+      if (el.closest('h1, h2, h3, p, a, button, li, .own-card, .card, .cat-card, img')) return true;
+      var boxes = document.querySelectorAll('h1, h2, h3, .own__title, .own__lead');
+      for (var i = 0; i < boxes.length; i++) {
+        var r = boxes[i].getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > H) continue;
+        if (px > r.left - 70 && px < r.right + 70 && py > r.top - 70 && py < r.bottom + 70) return true;
+      }
+      return false;
+    }
+    var spots = [
+      [W * 0.08, H * 0.86], [W * 0.92, H * 0.86],
+      [W * 0.06, H * 0.55], [W * 0.94, H * 0.55],
+      [W * 0.08, H * 0.30], [W * 0.92, H * 0.30]
+    ];
+    var pickSpot = spots.filter(function (p) { return !blocked(p[0], p[1]); });
+    var spot = pickSpot.length ? pickSpot[(Math.random() * pickSpot.length) | 0] : spots[0];
+    var x = spot[0];
+    var y = spot[1];
     cur = {
       kind: kind,
       x: x,
