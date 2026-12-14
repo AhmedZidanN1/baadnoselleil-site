@@ -815,7 +815,7 @@ body.fx-pulse::after {
 @media (prefers-reduced-motion: reduce) { body.fx-flicker main { animation: none } body.fx-pulse::after { display: none } }
 
 /* ============ our own catalogue ============ */
-.own { max-width: 1240px; margin: 0 auto; padding: 26px 18px 70px; }
+.own { max-width: 1240px; margin: 0 auto; padding: 96px 18px 70px; }
 .own__title { font-family: var(--font-display); font-size: clamp(28px, 5vw, 46px); margin: 0 0 8px; text-align: right; }
 .own__lead { color: #b9b9c6; line-height: 1.9; margin: 0 0 24px; text-align: right; }
 .own__grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
