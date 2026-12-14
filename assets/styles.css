@@ -550,3 +550,30 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
 /* the film's own player: a file or a direct video link plays in place */
 .player--native { background: #000; }
 .player--native video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+
+/* ---------- ad slots (owner's own snippets) ---------- */
+.ad-slot {
+  position: relative; margin: 26px auto; padding: 14px; max-width: 980px;
+  display: grid; place-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .02);
+  overflow: hidden;
+}
+.ad-slot__tag { font-size: 10px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.ad-slot iframe, .ad-slot img { max-width: 100%; }
+
+.ad-gate {
+  position: fixed; inset: 0; z-index: 300; display: none; place-items: center;
+  background: rgba(4, 4, 6, .92); backdrop-filter: blur(6px); padding: 18px;
+}
+.ad-gate.is-open { display: grid; }
+.ad-gate__card {
+  width: min(94vw, 560px); background: #0d0d12; border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px; display: grid; gap: 14px; text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .7);
+}
+.ad-gate__head { font: 700 13px/1 var(--font-body); color: var(--muted); letter-spacing: .04em; }
+.ad-gate__body { min-height: 180px; display: grid; place-items: center; overflow: hidden; }
+.ad-gate__body iframe, .ad-gate__body img { max-width: 100%; }
+.ad-gate__skip { width: 100%; }
+.ad-gate__skip[disabled] { opacity: .55; cursor: default; }
+body.ad-gate-open { overflow: hidden; }
