@@ -430,7 +430,7 @@
     var edge = document.createElement('span');
     edge.className = 'drip-edge';
     edge.setAttribute('aria-hidden', 'true');
-    var n = el.matches('.card, .cat-card, .feature__poster, .mv__poster') ? 1 : Math.round(rnd(2, 3));
+    var n = el.matches('.card, .cat-card, .feature__poster, .mv__poster, .own-card') ? 1 : Math.round(rnd(2, 3));
     for (var i = 0; i < n; i++) {
       var d = document.createElement('i');
       d.className = 'drip';
@@ -444,8 +444,8 @@
     el.appendChild(edge);
   }
 
-  var titles = '.hero__title, .section-head h2, .cat__title, .mv__title, .doc h1';
-  var art = '.card, .cat-card, .mv__poster, .feature__poster';
+  var titles = '.hero__title, .section-head h2, .cat__title, .mv__title, .doc h1, .own__title';
+  var art = '.card, .cat-card, .mv__poster, .feature__poster, .own-card';
 
   function scan() {
     Array.prototype.forEach.call(document.querySelectorAll(titles), wet);
