@@ -27,8 +27,21 @@
   }
 
   async function watchLinks() {
-    // The panel writes this file to the repo, so read the repo copy first and
-    // fall back to the deployed one. A link he adds shows up without a rebuild.
+    // The panel writes this file to the repo, so read the repo copy first: the GitHub
+    // contents API is fresh within a minute, the raw CDN can trail it by several.
+    // A link he adds then shows up without a rebuild.
+    try {
+      const r = await fetch('https://api.github.com/repos/AhmedZidanN1/baadnoselleil-site/contents/data/watch-links.json?ref=main', { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.content) {
+          const bin = atob(String(j.content).replace(/\s/g, ''));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+        }
+      }
+    } catch (e) {}
     try {
       const bust = Math.floor(Date.now() / 60000);
       const r = await fetch('https://raw.githubusercontent.com/AhmedZidanN1/baadnoselleil-site/main/data/watch-links.json?v=' + bust, { cache: 'no-store' });
