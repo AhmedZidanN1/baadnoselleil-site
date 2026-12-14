@@ -12,15 +12,24 @@
   if (!overlay) return;
   var adBox = overlay.querySelector('[data-ad-gate-body]');
   var skip = overlay.querySelector('[data-ad-gate-skip]');
-  var target = null, timer = null, opened = 0;
+  var target = null, timer = null, opened = 0, pending = null;
 
   function close() {
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('ad-gate-open');
     if (timer) { clearTimeout(timer); timer = null; }
+    if (pending) { var cb = pending; pending = null; cb(); return; }
     if (target) { go(target); target = null; }
   }
+
+  // the own catalogue opens its film in a sheet, so it needs the same gate with its own callback
+  window.adGateOpen = function (cb) {
+    if (overlay.classList.contains('is-open')) return false;
+    pending = cb;
+    open(null);
+    return true;
+  };
 
   function go(el) {
     var player = document.querySelector('#player');

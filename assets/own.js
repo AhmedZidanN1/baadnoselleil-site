@@ -31,14 +31,20 @@
     history.replaceState(null, '', location.pathname + location.search);
   }
 
+  // the sponsor gate runs first when ads are on, then the film opens
+  function play(f) {
+    if (typeof window.adGateOpen === 'function' && window.adGateOpen(() => open(f))) return;
+    open(f);
+  }
+
   document.querySelectorAll('[data-own]').forEach((el) => {
     el.addEventListener('click', () => {
       const f = films.find((x) => x.slug === el.dataset.own);
-      if (f) open(f);
+      if (f) play(f);
     });
   });
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('[data-own-close]')) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   const h = /#f=([\w-]+)/.exec(location.hash || '');
-  if (h) { const f = films.find((x) => x.slug === h[1]); if (f) open(f); }
+  if (h) { const f = films.find((x) => x.slug === h[1]); if (f) play(f); }
 })();
