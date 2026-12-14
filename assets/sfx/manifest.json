@@ -1,0 +1,100 @@
+{
+ "cues": [
+  {
+   "file": "whoosh-1.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-2.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-3.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-4.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-5.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-6.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-7.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "whoosh-8.mp3",
+   "kind": "whoosh"
+  },
+  {
+   "file": "impact-1.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-2.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-3.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-4.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-5.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-6.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-7.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "impact-8.mp3",
+   "kind": "impact"
+  },
+  {
+   "file": "whisper-1.mp3",
+   "kind": "whisper"
+  },
+  {
+   "file": "whisper-2.mp3",
+   "kind": "whisper"
+  },
+  {
+   "file": "whisper-3.mp3",
+   "kind": "whisper"
+  },
+  {
+   "file": "whisper-4.mp3",
+   "kind": "whisper"
+  },
+  {
+   "file": "sting-1.mp3",
+   "kind": "sting"
+  },
+  {
+   "file": "sting-2.mp3",
+   "kind": "sting"
+  },
+  {
+   "file": "sting-3.mp3",
+   "kind": "sting"
+  },
+  {
+   "file": "sting-4.mp3",
+   "kind": "sting"
+  }
+ ]
+}

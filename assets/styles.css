@@ -577,3 +577,37 @@ html.js .row__head.is-in::after { animation: ruleGlow 2.4s ease-out 1; }
 .ad-gate__skip { width: 100%; }
 .ad-gate__skip[disabled] { opacity: .55; cursor: default; }
 body.ad-gate-open { overflow: hidden; }
+
+/* ---------- per-scroll horror reveal: words, cards, posters ---------- */
+.rv-word {
+  display: inline-block; opacity: 0; transform: translateY(16px) rotateX(-45deg) scale(.96);
+  filter: blur(7px); transform-origin: 50% 100%;
+}
+.is-in .rv-word, .hero__body.is-in .rv-word {
+  animation: wordIn .72s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 42ms);
+}
+@keyframes wordIn {
+  0% { opacity: 0; transform: translateY(18px) rotateX(-50deg) scale(.94); filter: blur(8px); }
+  62% { opacity: 1; filter: blur(0); }
+  78% { transform: translateY(-2px) rotateX(4deg) scale(1.01); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+/* a card arriving gets one red flicker, like a light that fails for a frame */
+.card.is-in { animation: cardFlicker .9s steps(1, end) both; }
+@keyframes cardFlicker {
+  0%, 22% { box-shadow: 0 0 0 1px rgba(255, 43, 43, .55), 0 0 34px rgba(255, 43, 43, .30); }
+  26%, 34% { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+  38%, 46% { box-shadow: 0 0 0 1px rgba(255, 43, 43, .35), 0 0 22px rgba(255, 43, 43, .20); }
+  100% { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+}
+/* the poster inside breathes once as it lands */
+.card.is-in .card__img { animation: posterLand 1.1s var(--ease-out-quint) both; }
+@keyframes posterLand {
+  0% { transform: scale(1.08); filter: brightness(.6) contrast(1.1); }
+  60% { filter: brightness(1.02) contrast(1.04); }
+  100% { transform: scale(1); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-word, .card.is-in, .card.is-in .card__img { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+}

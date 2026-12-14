@@ -78,6 +78,28 @@
     setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2600);
   }
 
+  // ---------- word-by-word horror reveal ----------
+  // Every heading is split into words that arrive one after another, rising out of blur.
+  // Arabic splits on spaces like any other script, and the spans keep the text selectable.
+  function splitWords(el) {
+    if (!el || el.dataset.split === '1') return;
+    var text = el.textContent || '';
+    if (!text.trim()) return;
+    el.dataset.split = '1';
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    text.split(/(\s+)/).forEach(function (part, i) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+      var span = document.createElement('span');
+      span.className = 'rv-word';
+      span.style.setProperty('--i', String(i));
+      span.textContent = part;
+      el.appendChild(span);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.row__title, .section-head h1, .section-head h2, .hero__title, .browse__head h1'), splitWords);
+
   // Section heads build in as they arrive: the rule under the title wipes open.
   var heads = Array.prototype.slice.call(document.querySelectorAll('.row__head, .section-head, .hero__body'));
   if ('IntersectionObserver' in window && heads.length) {

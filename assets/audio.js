@@ -7,7 +7,12 @@
   var script = document.currentScript;
   var base = script && script.src ? script.src.replace(/[^/]*$/, '') : '/assets/';
   var SFX = base + 'sfx/';
-  var NAMES = ['whoosh-1.mp3', 'whoosh-2.mp3', 'impact.mp3', 'whisper.mp3'];
+  // the library is a manifest of 24+ cues; every scroll takes the next one from a
+  // shuffled bag, so the same sound never plays twice in a row and a long visit hears
+  // the whole library before anything repeats.
+  var FALLBACK = ['whoosh-1.mp3', 'whoosh-2.mp3', 'impact-1.mp3', 'whisper-1.mp3'];
+  var NAMES = FALLBACK.slice();
+  var bag = [];
   var AMB = 'ambience.mp3';
 
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -41,9 +46,29 @@
     return ctx;
   }
 
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+  function nextCue() {
+    if (!bag.length) bag = shuffle(NAMES.slice());
+    return bag.pop();
+  }
+
   function load() {
     if (loading || !ctx) return;
     loading = true;
+    fetch(SFX + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+      var files = (m && m.cues || []).map(function (c) { return c.file; });
+      if (files.length) NAMES = files;
+      loadBuffers();
+    }).catch(loadBuffers);
+  }
+
+  function loadBuffers() {
     var files = NAMES.concat([AMB]);
     files.forEach(function (name) {
       fetch(SFX + name).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
@@ -75,17 +100,16 @@
     lastCue = now;
     cueIndex++;
     var name;
-    if (strength === 'section') {
-      name = cueIndex % 3 === 0 ? 'impact.mp3' : (cueIndex % 2 ? 'whoosh-2.mp3' : 'whoosh-1.mp3');
-    } else if (strength === 'whisper') {
-      name = 'whisper.mp3';
+    if (strength === 'whisper') {
+      var w = NAMES.filter(function (n) { return n.indexOf('whisper') === 0; });
+      name = w.length ? w[Math.floor(Math.random() * w.length)] : nextCue();
     } else {
-      name = cueIndex % 2 ? 'whoosh-1.mp3' : 'whoosh-2.mp3';
+      name = nextCue();
     }
     var src = ctx.createBufferSource();
     src.buffer = buffers[name];
     var g = ctx.createGain();
-    var peak = name === 'impact.mp3' ? 0.55 : name === 'whisper.mp3' ? 0.30 : 0.34;
+    var peak = name.indexOf('impact') === 0 ? 0.52 : name.indexOf('whisper') === 0 ? 0.34 : name.indexOf('sting') === 0 ? 0.40 : 0.36;
     g.gain.value = peak;
     src.connect(g).connect(master);
     src.start(0);
