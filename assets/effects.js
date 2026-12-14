@@ -520,7 +520,11 @@
     var kind = Math.random() < 0.55 ? 'mask' : 'skull';
     // a quiet corner, small and dim. A candidate point is rejected when any heading,
     // paragraph, link or card sits under it, so it can never land on text.
-    function blocked(px, py) {
+    // the plate's own footprint, not just its centre: sized first, then tested
+    var targetH = kind === 'mask' ? Math.min(H * 0.26, 210) : Math.min(H * 0.20, 165);
+    var aspect = kind === 'mask' ? 0.46 : 1.0;
+    var pw = targetH * aspect, ph = targetH;
+    function blockedAt(px, py) {
       var el = document.elementFromPoint(px, py);
       if (!el || el.closest('.apparition-layer')) el = document.elementFromPoint(px, py);
       if (!el) return true;
@@ -534,6 +538,11 @@
       }
       return false;
     }
+    function blocked(cx, cy) {
+      var dx = pw / 2 - 4, dy = ph / 2 - 4;
+      return blockedAt(cx, cy) || blockedAt(cx - dx, cy - dy) || blockedAt(cx + dx, cy - dy) ||
+             blockedAt(cx - dx, cy + dy) || blockedAt(cx + dx, cy + dy);
+    }
     var spots = [
       [W * 0.07, H * 0.84], [W * 0.93, H * 0.84],
       [W * 0.05, H * 0.62], [W * 0.95, H * 0.62],
@@ -544,15 +553,15 @@
     // nothing safe on this screen right now: stay away entirely rather than sit on content
     if (!pickSpot.length) return;
     var spot = pickSpot[(Math.random() * pickSpot.length) | 0];
-    var halfW = Math.min(W, H) * 0.10 + 10;
-    var x = Math.max(halfW, Math.min(W - halfW, spot[0]));
-    var y = Math.max(120, Math.min(H - 140, spot[1]));
+    // the whole plate stays inside the frame, in a corner, never half off the edge
+    var x = Math.max(pw / 2 + 14, Math.min(W - pw / 2 - 14, spot[0]));
+    var y = Math.max(ph / 2 + 90, Math.min(H - ph / 2 - 18, spot[1]));
     cur = {
       kind: kind,
       x: x,
       y: y,
-      s: Math.min(W, H) * (kind === 'mask' ? 0.20 : 0.16),
-      t: 0, ttl: 11000 + Math.random() * 2500, peak: kind === 'mask' ? 0.34 : 0.30,
+      s: pw,
+      t: 0, ttl: 11000 + Math.random() * 2500, peak: kind === 'mask' ? 0.30 : 0.26,
     };
     document.dispatchEvent(new CustomEvent('bnl:moment', {
       detail: { moment: kind === 'mask' ? 'ghost' : 'skull' }
