@@ -115,7 +115,14 @@
       story.setAttribute('data-lang', 'none');
     }
     const pageLink = drawer.querySelector('[data-d-page]');
-    if (pageLink) pageLink.href = 'movie.html?f=' + f.id;
+    if (pageLink) {
+      // straight to the film's own static page: that is the URL in the sitemap, so the
+      // catalogue hands the crawler a real link instead of a query string.
+      const sl = String(f.titleOriginal || f.title || 'film').normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '').toLowerCase() || 'film';
+      pageLink.href = 'movie/' + sl + '-' + f.id + '.html';
+    }
     const links = drawer.querySelector('[data-d-links]');
     links.innerHTML = PLATFORMS.map(
       ([name, href]) => `<a class="pill" href="${href(f.titleOriginal || f.title)}" target="_blank" rel="noopener">${name}</a>`
