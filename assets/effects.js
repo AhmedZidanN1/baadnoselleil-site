@@ -54,7 +54,7 @@
   // A drip is a narrow column with a heavy head; it accelerates, stretches, and lets
   // go of a droplet that keeps falling after the column fades.
   function spawnDrip(x, strength) {
-    if (drips.length > 44) return;
+    if (drips.length > 16) return;
     drips.push({
       x: x == null ? rand(W * 0.02, W * 0.98) : x,
       y: -rand(10, 60),
@@ -68,7 +68,7 @@
   }
 
   function spawnSplat(x, y, scale) {
-    if (splats.length > 12) return;
+    if (splats.length > 4) return;
     var drops = [];
     var n = 8 + ((Math.random() * 10) | 0);
     for (var i = 0; i < n; i++) {
@@ -132,7 +132,7 @@
   // A pale figure drawn as a stack of soft ellipses: head, shoulders, a trailing body
   // that frays at the bottom. It drifts across, never quite in focus.
   function spawnWisp() {
-    if (wisps.length > 3) return;
+    if (wisps.length > 2) return;
     var dir = Math.random() < 0.5 ? 1 : -1;
     wisps.push({
       x: dir > 0 ? -140 : W + 140,
@@ -344,20 +344,20 @@
     var dy = Math.abs(y - lastScroll);
     lastScroll = y;
     scrollEnergy += dy * 0.25;
-    if (scrollEnergy > 4) {
-      // a burst of drips from the top edge, then a splat somewhere on the page
-      spawnDrip(null, Math.min(1.6, scrollEnergy / 40));
-      spawnDrip(null, Math.min(1.6, scrollEnergy / 30));
-      if (Math.random() < 0.3) spawnSplat(rand(W * 0.08, W * 0.92), rand(H * 0.12, H * 0.88), rand(1.2, 2.6));
-      if (Math.random() < 0.12) spawnFace();
-      if (Math.random() < 0.1) spawnWisp();
+    if (scrollEnergy > 9) {
+      // one drip on the top edge, and only now and then a small splat, so the page
+      // reads as a horror film rather than a mess
+      spawnDrip(null, Math.min(1.2, scrollEnergy / 60));
+      if (Math.random() < 0.1) spawnSplat(rand(W * 0.12, W * 0.88), rand(H * 0.15, H * 0.85), rand(0.7, 1.4));
+      if (Math.random() < 0.05) spawnFace();
+      if (Math.random() < 0.09) spawnWisp();
     }
   }, { passive: true });
 
   // a first impression on arrival: one drip line across the top, one wisp
-  spawnSplat(rand(W * 0.2, W * 0.8), rand(H * 0.25, H * 0.6), 1.2);
-  setTimeout(spawnWisp, 1400);
-  setTimeout(function () { for (var i = 0; i < 5; i++) spawnDrip(rand(W * 0.05, W * 0.95), 0.8); }, 900);
+  spawnSplat(rand(W * 0.3, W * 0.7), rand(H * 0.3, H * 0.55), 0.9);
+  setTimeout(spawnWisp, 1600);
+  setTimeout(function () { for (var i = 0; i < 2; i++) spawnDrip(rand(W * 0.15, W * 0.85), 0.7); }, 900);
 
   // ---------- varied reveal: every element gets its own entrance ----------
   // A shuffled bag of motions, so a page never shows the same entrance twice in a row.

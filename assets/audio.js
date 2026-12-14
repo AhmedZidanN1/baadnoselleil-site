@@ -93,19 +93,22 @@
   }
 
   var lastCue = 0, cueIndex = 0, lastScroll = 0;
+  var lastName = '';
   function cue(strength) {
     if (!on || !ctx || ctx.state !== 'running' || !buffers[NAMES[0]]) return;
     var now = performance.now();
-    if (now - lastCue < 380) return;
+    if (now - lastCue < 900) return;
     lastCue = now;
     cueIndex++;
     var name;
     if (strength === 'whisper') {
-      var w = NAMES.filter(function (n) { return n.indexOf('whisper') === 0; });
+      var w = NAMES.filter(function (n) { return n.indexOf('whisper') === 0 && n !== lastName; });
       name = w.length ? w[Math.floor(Math.random() * w.length)] : nextCue();
     } else {
       name = nextCue();
     }
+    if (name === lastName) name = nextCue();
+    lastName = name;
     var src = ctx.createBufferSource();
     src.buffer = buffers[name];
     var g = ctx.createGain();
@@ -153,7 +156,7 @@
         if (!e.isIntersecting) return;
         if (!armed) return;
         cue('section');
-        if (Math.random() < 0.2) setTimeout(function () { cue('whisper'); }, 260);
+        if (Math.random() < 0.12) setTimeout(function () { cue('whisper'); }, 320);
       });
     }, { threshold: 0.45, rootMargin: '-8% 0px -12% 0px' });
     var blocks = document.querySelectorAll('.row, .hero, .section-head, .watch-page__head, .filters, .cta-band');
@@ -163,7 +166,7 @@
   window.addEventListener('scroll', function () {
     if (!armed || !on) { lastScroll = window.scrollY; return; }
     var y = window.scrollY;
-    if (Math.abs(y - lastScroll) > 240) { cue('step'); lastScroll = y; }
+    if (Math.abs(y - lastScroll) > 420) { cue('step'); lastScroll = y; }
   }, { passive: true });
 
   // the toggle only exists once the page knows it may make sound

@@ -83,8 +83,8 @@
       el.dataset.id = f.id;
       el.innerHTML =
         `<img class="cat-card__img" src="${img(f.poster)}" alt="${esc(f.titleOriginal || f.title)}" loading="lazy" decoding="async">` +
-        `<span class="cat-card__scrim"></span>` +
-        `<span class="cat-card__body"><span class="cat-card__title" dir="ltr">${esc(f.titleOriginal || f.title)}</span>` +
+        `<span class="cat-card__body"><span class="cat-card__ar">${esc(f.title)}</span>` +
+        `<span class="cat-card__title" dir="ltr">${esc(f.titleOriginal || f.title)}</span>` +
         `<span class="cat-card__meta">${f.year} · ${esc(f.genres[0] || '')}${f.rating ? ' · ★ ' + f.rating.toFixed(1) : ''}</span></span>`;
       frag.appendChild(el);
     }
@@ -114,6 +114,8 @@
       story.textContent = 'الملخص العربي مش متوفر للفيلم ده على TMDB بعد.';
       story.setAttribute('data-lang', 'none');
     }
+    const pageLink = drawer.querySelector('[data-d-page]');
+    if (pageLink) pageLink.href = 'movie.html?f=' + f.id;
     const links = drawer.querySelector('[data-d-links]');
     links.innerHTML = PLATFORMS.map(
       ([name, href]) => `<a class="pill" href="${href(f.titleOriginal || f.title)}" target="_blank" rel="noopener">${name}</a>`
