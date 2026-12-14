@@ -855,3 +855,7 @@ body.own-open { overflow: hidden; }
   .hero__title, .own__title, .section-head h2 { animation: none }
   .apparition-layer { display: none }
 }
+
+/* a film with no source yet keeps its watch button; the link is pasted from the panel */
+.btn.is-pending { opacity: .5; cursor: not-allowed; }
+.trailer--pending { padding: 22px; border: 1px dashed rgba(255,255,255,.18); border-radius: 14px; text-align: center; }
