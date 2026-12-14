@@ -153,6 +153,7 @@
   // A face that surfaces out of the dark: skull oval, two pinprick eyes, a mouth that
   // is only a shadow. It comes up, holds, and sinks.
   function spawnFace() {
+    return;   // retired: this was the pale oval with two pinprick eyes
     if (faces.length > 1) return;
     var side = Math.random() < 0.5;
     faces.push({
