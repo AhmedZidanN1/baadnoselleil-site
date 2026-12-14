@@ -404,7 +404,7 @@ html.js .row__head.is-in::after { transform: scaleX(1); }
 /* the room breathes: a faint red vignette that swells over ~9s */
 body::after {
   content: ''; position: fixed; inset: -10%; z-index: 1; pointer-events: none;
-  background: radial-gradient(60% 50% at 50% 42%, rgba(255, 43, 43, 0.07), transparent 70%);
+  background: radial-gradient(60% 50% at 50% 42%, rgba(180, 180, 190, 0.045), transparent 70%);
   animation: roomBreath 9s ease-in-out infinite;
   will-change: opacity, transform;
 }

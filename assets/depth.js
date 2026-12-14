@@ -43,12 +43,8 @@
     return out;
   }
   var motes = make(Math.round(Math.min(150, (W * H) / 12000)), 'mote');
-  var embers = make(Math.round(Math.min(46, (W * H) / 34000)), 'ember');
   var eyes = [];
-  for (var e = 0; e < 3; e++) {
-    eyes.push({ x: (Math.random() - 0.5) * 2000, y: (Math.random() - 0.5) * 1400, z: 300 + Math.random() * 900, blink: Math.random() * 6 });
-  }
-  var all = motes.concat(embers);
+  var all = motes;
 
   var scrollY = window.scrollY || 0, targetPush = 0, push = 0;
   var last = 0, raf = null, idleAt = 0, visible = true;
