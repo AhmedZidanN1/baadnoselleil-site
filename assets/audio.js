@@ -19,11 +19,11 @@
   // library: the generated cues still handle scrolling, these land on an apparition,
   // the gate, or the moment a film page opens.
   var MOMENTS = {
-    ghost:  ['moment-whisper.mp3'],
-    skull:  ['moment-wail.mp3', 'moment-moan.mp3'],
-    gate:   ['moment-drone.mp3'],
-    film:   ['moment-scream.mp3'],
-    bleed:  ['moment-childlaugh.mp3']
+    ghost:  ['moment-ghost-whisper.mp3'],
+    skull:  ['moment-ghost-wail.mp3', 'moment-ghost-moan.mp3'],
+    gate:   ['moment-dread-drone.mp3'],
+    film:   ['moment-scream-woman.mp3'],
+    bleed:  ['moment-child-laugh.mp3']
   };
   var momentBuf = {};
 
