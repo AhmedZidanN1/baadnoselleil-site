@@ -498,7 +498,8 @@
   var cur = null;
   // catalogue and film pages: the thing sits *behind* the content, faint, and drifts with
   // the scroll instead of waiting for a free corner. His instruction.
-  var behind = /\/(catalogue|film)(\/|\.html)/.test(location.pathname);
+  var pn = location.pathname;
+  var behind = pn.indexOf('/catalogue') === 0 || pn.indexOf('/film') === 0;
   if (behind) document.body.classList.add('apparition-behind');
 
   // the two plates are rendered offline (tools/make-apparitions.py): a real skull photograph,
