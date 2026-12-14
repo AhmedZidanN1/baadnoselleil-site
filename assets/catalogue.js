@@ -16,6 +16,19 @@
   const countEl = document.querySelector('[data-cat-count]');
   const moreBtn = document.querySelector('[data-cat-more]');
   const drawer = document.querySelector('[data-cat-drawer]');
+  let current = null;
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
 
   const norm = (s) =>
     String(s || '')
@@ -108,12 +121,24 @@
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('cat-open');
+    current = f;
+    const note = drawer.querySelector('[data-d-share-note]');
+    if (note) note.hidden = true;
+    try { history.replaceState(null, '', '#f=' + f.id); } catch (e) {}
   }
 
   function close() {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('cat-open');
+    current = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
+  function fromHash() {
+    const m = /(?:^|[#&])f=(\d+)/.exec(location.hash || '');
+    if (!m) return null;
+    return state.films.find((x) => String(x.id) === m[1]) || null;
   }
 
   grid.addEventListener('click', (e) => {
@@ -123,8 +148,27 @@
     if (f) open(f);
   });
   if (drawer) {
-    drawer.addEventListener('click', (e) => { if (e.target.closest('[data-d-close]') || e.target === drawer) close(); });
+    drawer.addEventListener('click', (e) => {
+      if (e.target.closest('[data-d-close]') || e.target === drawer) close();
+      const share = e.target.closest('[data-d-share]');
+      if (share && current) {
+        const url = location.origin + location.pathname + '#f=' + current.id;
+        const done = () => {
+          const note = drawer.querySelector('[data-d-share-note]');
+          if (note) note.hidden = false;
+          share.textContent = 'اتنسخ ✓';
+          setTimeout(() => { share.textContent = 'انسخ لينك الفيلم'; }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+        } else fallbackCopy(url, done);
+      }
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    window.addEventListener('hashchange', () => {
+      const f = fromHash();
+      if (f) open(f); else close();
+    });
   }
   const search = document.querySelector('[data-cat-search]');
   if (search) search.addEventListener('input', () => { state.q = search.value; apply(); });
@@ -148,6 +192,8 @@
     .then((d) => {
       state.films = d.films || [];
       apply();
+      const deep = fromHash();
+      if (deep) open(deep);
     })
     .catch(() => {
       if (countEl) countEl.textContent = 'مش قادر أحمّل الكتالوج دلوقتي';
