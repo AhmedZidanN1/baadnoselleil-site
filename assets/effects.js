@@ -510,8 +510,8 @@
       kind: kind,
       x: W / 2 + side * Math.min(W * 0.26, 300),
       y: H * (0.44 + Math.random() * 0.16),
-      s: Math.min(W, H) * (kind === 'mask' ? 0.30 : 0.34),
-      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.55 : 0.62,
+      s: Math.min(W, H) * (kind === 'mask' ? 0.34 : 0.34),
+      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.82 : 0.66,
     };
   }
 
