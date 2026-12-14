@@ -518,13 +518,17 @@
 
   function spawn() {
     var kind = Math.random() < 0.55 ? 'mask' : 'skull';
-    var side = Math.random() < 0.5 ? -1 : 1;
+    // a dark corner, small and dim: it surfaces out of the shadow beside the hero,
+    // never over the middle of the frame and never across a title
+    var corner = Math.random() < 0.5 ? 0 : 1;
+    var x = corner ? W * 0.855 : W * 0.145;
+    var y = H * (0.20 + Math.random() * 0.10);
     cur = {
       kind: kind,
-      x: W / 2 + side * Math.min(W * 0.26, 300),
-      y: H * (0.44 + Math.random() * 0.16),
-      s: Math.min(W, H) * (kind === 'mask' ? 0.34 : 0.34),
-      t: 0, ttl: 10500 + Math.random() * 2500, peak: kind === 'mask' ? 0.70 : 0.62,
+      x: x,
+      y: y,
+      s: Math.min(W, H) * 0.115,
+      t: 0, ttl: 11000 + Math.random() * 2500, peak: kind === 'mask' ? 0.34 : 0.30,
     };
     document.dispatchEvent(new CustomEvent('bnl:moment', {
       detail: { moment: kind === 'mask' ? 'ghost' : 'skull' }
