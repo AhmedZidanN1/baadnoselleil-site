@@ -463,3 +463,127 @@
   // the grid keeps growing as the catalogue scrolls
   new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true });
 })();
+
+// ---------- apparitions: a ghost face and a skull, on purpose, never scattered ----------
+// The brief: not the drifting blobs. A pale mask with hollow eyes and an open mouth, and a
+// skull — they surface at a fixed spot for a few seconds, hold, and sink. One at a time,
+// on a slow clock, so it reads as deliberate rather than noise.
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.createElement('canvas');
+  c.className = 'apparition-layer';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() {
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  var cur = null;
+
+  function mask(x, y, s, a) {
+    ctx.save();
+    ctx.translate(x, y);
+    var g = ctx.createRadialGradient(0, -s * 0.1, s * 0.1, 0, 0, s * 0.75);
+    g.addColorStop(0, 'rgba(246,244,238,' + (a * 0.95) + ')');
+    g.addColorStop(0.65, 'rgba(214,212,206,' + (a * 0.7) + ')');
+    g.addColorStop(1, 'rgba(180,178,172,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s * 0.36, s * 0.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // hollow eyes, tilted
+    ctx.fillStyle = 'rgba(6,4,6,' + (a * 0.95) + ')';
+    [-1, 1].forEach(function (k) {
+      ctx.save();
+      ctx.translate(k * s * 0.15, -s * 0.1);
+      ctx.rotate(k * 0.42);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.1, s * 0.055, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    // open mouth
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.26, s * 0.075, s * 0.15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function skull(x, y, s, a) {
+    ctx.save();
+    ctx.translate(x, y);
+    var g = ctx.createRadialGradient(0, -s * 0.12, s * 0.08, 0, 0, s * 0.7);
+    g.addColorStop(0, 'rgba(232,228,216,' + (a * 0.92) + ')');
+    g.addColorStop(1, 'rgba(150,146,136,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, -s * 0.05, s * 0.34, s * 0.36, 0, 0, Math.PI * 2);   // cranium
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.28, s * 0.2, s * 0.17, 0, 0, Math.PI * 2);    // jaw
+    ctx.fill();
+    ctx.fillStyle = 'rgba(4,3,5,' + (a * 0.95) + ')';
+    [-1, 1].forEach(function (k) {
+      ctx.beginPath();
+      ctx.ellipse(k * s * 0.145, -s * 0.03, s * 0.115, s * 0.1, k * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    var sh = ctx.createLinearGradient(0, -s * 0.42, 0, s * 0.05);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (a * 0.5) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath();
+    ctx.ellipse(0, -s * 0.16, s * 0.33, s * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(4,3,5,' + (a * 0.95) + ')';
+    ctx.beginPath();                                                    // nasal hole
+    ctx.moveTo(0, s * 0.08); ctx.lineTo(-s * 0.05, s * 0.18); ctx.lineTo(s * 0.05, s * 0.18);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(4,3,5,' + (a * 0.8) + ')';                  // teeth
+    ctx.lineWidth = Math.max(1, s * 0.007);
+    for (var i = -4; i <= 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * s * 0.042, s * 0.21);
+      ctx.lineTo(i * s * 0.042, s * 0.33);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function spawn() {
+    var kind = Math.random() < 0.55 ? 'mask' : 'skull';
+    var side = Math.random() < 0.5 ? -1 : 1;
+    cur = {
+      kind: kind,
+      x: W / 2 + side * Math.min(W * 0.3, 340),
+      y: H * (0.3 + Math.random() * 0.1),
+      s: Math.min(W, H) * (kind === 'mask' ? 0.42 : 0.3),
+      t: 0, ttl: 5200 + Math.random() * 2200, peak: kind === 'mask' ? 0.72 : 0.62,
+    };
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    if (cur) {
+      cur.t += 16;
+      var p = cur.t / cur.ttl;
+      var a = p < 0.22 ? p / 0.22 : p > 0.78 ? (1 - p) / 0.22 : 1;
+      a = Math.max(0, Math.min(1, a)) * cur.peak;
+      if (cur.kind === 'mask') mask(cur.x, cur.y, cur.s, a); else skull(cur.x, cur.y, cur.s, a);
+      if (p >= 1) cur = null;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  setTimeout(spawn, 3200);   // it shows itself soon after the page settles
+  (function clock() {
+    setTimeout(function () { if (!cur) spawn(); clock(); }, 11000 + Math.random() * 9000);
+  })();
+})();

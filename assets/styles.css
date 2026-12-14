@@ -836,3 +836,22 @@ body.own-open { overflow: hidden; }
 .own-sheet__meta { color: #ff8f8f; font-size: 13.5px; margin: 0 0 12px; text-align: right; }
 .own-sheet__text { line-height: 1.95; color: #dcdce6; margin: 0 0 12px; text-align: right; }
 .own-sheet__src, .own-sheet__note { color: #8b8b98; font-size: 12.5px; line-height: 1.8; text-align: right; }
+
+/* the apparition layer sits above the page but never takes a click */
+.apparition-layer { position: fixed; inset: 0; z-index: 46; pointer-events: none; }
+/* titles breathe and flicker like something is wrong with the print */
+@keyframes titleDread {
+  0%, 100% { transform: translateY(0) scale(1); text-shadow: 0 0 0 rgba(0,0,0,0) }
+  18% { transform: translateY(-1px) scale(1.004) }
+  22% { opacity: .72 }
+  24% { opacity: 1 }
+  55% { transform: translateY(1px) scale(.999); text-shadow: 0 0 18px rgba(190, 12, 18, .35) }
+  58% { opacity: .85 }
+  61% { opacity: 1 }
+  88% { text-shadow: 0 0 26px rgba(190, 12, 18, .45) }
+}
+.hero__title, .own__title, .section-head h2 { animation: titleDread 7.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__title, .own__title, .section-head h2 { animation: none }
+  .apparition-layer { display: none }
+}
