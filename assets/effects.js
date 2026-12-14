@@ -496,6 +496,10 @@
   window.addEventListener('resize', size);
 
   var cur = null;
+  // catalogue and film pages: the thing sits *behind* the content, faint, and drifts with
+  // the scroll instead of waiting for a free corner. His instruction.
+  var behind = /\/(catalogue|film)(\/|\.html)/.test(location.pathname);
+  if (behind) document.body.classList.add('apparition-behind');
 
   // the two plates are rendered offline (tools/make-apparitions.py): a real skull photograph,
   // graded and sunk in shadow, and the pale mask. Drawn small, dim, and dissolving.
@@ -550,6 +554,18 @@
       [W * 0.05, H * 0.36], [W * 0.95, H * 0.36],
       [W * 0.10, H * 0.90], [W * 0.90, H * 0.90]
     ];
+    if (behind) {
+      // underneath the posters and text, so a busy corner is fine: it is never on top
+      var bx = Math.random() < 0.5 ? W * 0.06 : W * 0.94;
+      cur = {
+        kind: kind, x: bx, y: H * 0.5, s: pw, t: 0,
+        ttl: 26000 + Math.random() * 6000, peak: 0.15, behind: true,
+      };
+      document.dispatchEvent(new CustomEvent('bnl:moment', {
+        detail: { moment: kind === 'mask' ? 'ghost' : 'skull' }
+      }));
+      return;
+    }
     var pickSpot = spots.filter(function (p) { return !blocked(p[0], p[1]); });
     // nothing safe on this screen right now: stay away entirely rather than sit on content
     if (!pickSpot.length) return;
@@ -581,14 +597,21 @@
       var a = p < 0.16 ? p / 0.16 : p > 0.74 ? (1 - p) / 0.26 : 1;
       a = Math.max(0, Math.min(1, a)) * cur.peak;
       if (a > 0.02) {
+        var dy = cur.behind ? (window.pageYOffset || 0) * 0.10 : 0;
+        var yy = cur.y + dy;
+        if (cur.behind) {
+          var span = H - 240;
+          yy = 120 + (((yy - 120) % span) + span) % span;   // wraps, never leaves the screen
+        }
         octx.clearRect(0, 0, W, H);
-        drawPlate(cur.kind, cur.x, cur.y, cur.s, a, octx);
+        drawPlate(cur.kind, cur.x, yy, cur.s, a, octx);
         var off = Math.sin(cur.t / 190) * 1.8 * a;
         var band = 24;
         for (var y = 0; y < H; y += band) {
           ctx.drawImage(oc, 0, Math.round(y * dpr), oc.width, Math.round(band * dpr), off, y, W, band);
         }
-        // vignette pulse: the room leans in while the thing is on screen
+        // vignette pulse: the room leans in while the thing is on screen (never over content)
+        if (cur.behind) { if (p >= 1) cur = null; requestAnimationFrame(loop); return; }
         var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.72);
         g.addColorStop(0, 'rgba(0,0,0,0)');
         g.addColorStop(1, 'rgba(0,0,0,' + (0.55 * a).toFixed(3) + ')');
@@ -600,7 +623,7 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  setTimeout(spawn, 4200);   // it shows itself soon after the page settles
+  setTimeout(spawn, behind ? 1400 : 4200);   // it shows itself soon after the page settles
   (function clock() {
     // rare on purpose: one apparition every 20-32 seconds, never two at once
     setTimeout(function () { if (!cur) spawn(); clock(); }, 20000 + Math.random() * 12000);

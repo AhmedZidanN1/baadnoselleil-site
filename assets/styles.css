@@ -839,6 +839,10 @@ body.own-open { overflow: hidden; }
 
 /* the apparition layer sits above the page but never takes a click */
 .apparition-layer { position: fixed; inset: 0; z-index: 46; pointer-events: none; }
+/* catalogue and film pages: the apparition goes behind the page content, faint, and drifts
+   with the scroll. Posters, cards and text paint over it, so it is never on top of them. */
+body.apparition-behind .apparition-layer { z-index: 0; }
+body.apparition-behind main, body.apparition-behind footer { position: relative; z-index: 1; }
 /* titles breathe and flicker like something is wrong with the print */
 @keyframes titleDread {
   0%, 100% { transform: translateY(0) scale(1); text-shadow: 0 0 0 rgba(0,0,0,0) }
