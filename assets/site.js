@@ -259,6 +259,18 @@
   }
 
   /* ---------- player facade ---------- */
+  document.querySelectorAll('[data-ia]').forEach(function (box) {
+    var btn = box.querySelector('.player__play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var id = box.dataset.ia;
+      var f = document.createElement('iframe');
+      f.src = 'https://archive.org/embed/' + id;
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true; f.title = 'الفيلم كامل';
+      box.innerHTML = ''; box.appendChild(f);
+    });
+  });
   document.querySelectorAll('[data-yt]').forEach(function (box) {
     var btn = box.querySelector('.player__play');
     if (!btn) return;
