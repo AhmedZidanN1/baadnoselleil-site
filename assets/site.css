@@ -146,7 +146,7 @@ h1,h2,h3{font-family:var(--font-ar);font-weight:900;line-height:1.15;margin:0;le
 .rv[data-d="3"]{transition-delay:.27s}
 
 /* 3D rail (coverflow) ---------------------------------------- */
-.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;overflow-y:hidden;padding:26px calc(var(--pad) + 30px) 34px;
+.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;overflow-y:hidden;padding:26px calc(var(--pad) + 54px) 34px;
   perspective:900px;perspective-origin:50% 50%;scrollbar-width:none;scroll-snap-type:x proximity;transform-style:preserve-3d}
 .rail::-webkit-scrollbar{display:none}
 .card{position:relative;flex:0 0 auto;width:clamp(132px,15vw,196px);scroll-snap-align:center;

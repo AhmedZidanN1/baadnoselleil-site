@@ -166,8 +166,8 @@
         var cr = card.getBoundingClientRect();
         var dx = (cr.left + cr.width / 2) - cx;
         var n = clamp(dx / (rr.width / 2), -1.2, 1.2);
-        var rot = -n * 9;
-        var z = -Math.abs(n) * 55;
+        var rot = -n * 7;
+        var z = -Math.abs(n) * 40;
         var sc = 1 - Math.abs(n) * 0.045;
         card.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg) translateZ(' + z.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
       }
