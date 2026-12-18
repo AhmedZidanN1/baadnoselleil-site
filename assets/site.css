@@ -254,3 +254,36 @@ h1,h2,h3{font-family:var(--font-ar);font-weight:900;line-height:1.15;margin:0;le
   *{animation-duration:.001s!important;transition-duration:.001s!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ============ horror art layers ============ */
+.art-mask{
+  position:absolute; inset-block-end:-14%; inset-inline-start:-8%; width:min(30vw,360px); aspect-ratio:3/4;
+  background:url("art/mask.svg") center/contain no-repeat;
+  opacity:.13; mix-blend-mode:screen; filter:contrast(1.1) blur(.3px);
+  pointer-events:none; z-index:-1; animation:maskFloat 14s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes maskFloat{from{transform:translate3d(0,0,0) rotate(-1.5deg)}to{transform:translate3d(-14px,10px,0) rotate(1.5deg)}}
+.art-blood{
+  position:absolute; inset-block-start:0; inset-inline:0; height:clamp(70px,9vw,140px); z-index:3;
+  background:url("art/blood.svg") top center/100% 100% no-repeat; opacity:.55; pointer-events:none;
+  filter:drop-shadow(0 8px 24px rgba(140,10,16,.45));
+}
+.art-blood--foot{position:relative;height:clamp(70px,10vw,150px);opacity:.4;transform:scaleY(-1)}
+.art-skull{
+  position:absolute; width:clamp(80px,9vw,140px); aspect-ratio:1/1.08; z-index:0; opacity:.10;
+  background:url("art/skull.svg") center/contain no-repeat; pointer-events:none; mix-blend-mode:screen;
+}
+.art-skull--a{inset-block-start:12%; inset-inline-start:4%; transform:rotate(-12deg)}
+.art-skull--b{inset-block-end:6%; inset-inline-end:6%; transform:rotate(9deg); width:clamp(60px,7vw,110px)}
+.art-skull--c{inset-block-start:38%; inset-inline-start:47%; transform:rotate(-4deg); width:clamp(90px,11vw,170px); opacity:.07}
+.sec{position:relative}
+.film__hero .art-mask{inset-block-end:-18%; inset-inline-start:-12%; opacity:.10}
+.film__hero .art-blood{height:clamp(70px,9vw,130px); opacity:.45}
+.mute{
+  position:fixed; bottom:18px; inset-inline-start:18px; z-index:85; width:auto; height:40px; padding:0 16px; border-radius:999px;
+  border:1px solid rgba(216,31,42,.45); background:rgba(8,8,12,.86); backdrop-filter:blur(10px); color:#e8e2d8;
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--font-ar); font-size:12.5px; cursor:pointer; transition:.3s;
+}
+.mute:hover{border-color:var(--blood);color:#fff}
+.mute span{font-size:14px}

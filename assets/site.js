@@ -6,53 +6,94 @@
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
-  /* ---------- sound ---------- */
+  /* ---------- horror sound system ---------- */
   var audio = {
-    ctx: null, amb: null, on: false,
+    ctx: null, on: false, master: null, bed: null, timers: [], started: false,
+    files: {
+      bed: 'assets/sfx2/bed.mp3',
+      scream: ['assets/sfx2/scream-1.mp3','assets/sfx2/scream-2.mp3','assets/sfx2/scream-3.mp3'],
+      laugh: ['assets/sfx2/laugh-1.mp3','assets/sfx2/laugh-2.mp3','assets/sfx2/laugh-3.mp3'],
+      whisper: ['assets/sfx2/whisper-1.mp3','assets/sfx2/whisper-2.mp3','assets/sfx2/whisper-3.mp3'],
+      knock: ['assets/sfx2/knock-1.mp3','assets/sfx2/knock-2.mp3','assets/sfx2/knock-3.mp3'],
+      breath: ['assets/sfx2/breath-in.mp3','assets/sfx2/breath-out.mp3']
+    },
+    cache: {},
+    load: function (url) {
+      if (this.cache[url]) return Promise.resolve(this.cache[url]);
+      var self = this;
+      return fetch(BASE + url).then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { return self.ctx.decodeAudioData(b); })
+        .then(function (buf) { self.cache[url] = buf; return buf; })
+        .catch(function () { return null; });
+    },
     init: function () {
       if (this.ctx) return;
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AC();
-        this.gain = this.ctx.createGain();
-        this.gain.gain.value = 0.16;
-        this.gain.connect(this.ctx.destination);
-        var self = this;
-        fetch(BASE+'assets/sfx/ambience.mp3').then(function (r) { return r.arrayBuffer(); })
-          .then(function (b) { return self.ctx.decodeAudioData(b); })
-          .then(function (buf) {
-            var src = self.ctx.createBufferSource();
-            src.buffer = buf; src.loop = true; src.connect(self.gain); src.start(0);
-            self.amb = src;
-          }).catch(function () {});
-        this.creak();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.0;
+        this.master.connect(this.ctx.destination);
       } catch (e) {}
     },
-    creak: function () {
+    play: function (url, gain) {
       var self = this;
-      if (!this.ctx) return;
-      var n = 1 + Math.floor(Math.random() * 8);
-      fetch(BASE+'assets/sfx/creak-' + n + '.mp3')
-        .then(function (r) { return r.arrayBuffer(); })
-        .then(function (b) { return self.ctx.decodeAudioData(b); })
-        .then(function (buf) {
+      this.load(url).then(function (buf) {
+        if (!buf || !self.on) return;
+        var s = self.ctx.createBufferSource(); s.buffer = buf;
+        var g = self.ctx.createGain(); g.gain.value = gain;
+        var p = self.ctx.createStereoPanner ? self.ctx.createStereoPanner() : null;
+        if (p) { p.pan.value = (Math.random() * 1.6) - 0.8; s.connect(g); g.connect(p); p.connect(self.master); }
+        else { s.connect(g); g.connect(self.master); }
+        s.start(0);
+      });
+    },
+    loopBed: function () {
+      var self = this;
+      this.load(this.files.bed).then(function (buf) {
+        if (!buf || !self.on) return;
+        var s = self.ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+        var g = self.ctx.createGain(); g.gain.value = 0.55;
+        s.connect(g); g.connect(self.master); s.start(0); self.bed = s;
+      });
+    },
+    schedule: function (kind, minS, maxS, gain) {
+      var self = this;
+      var next = function () {
+        var t = (minS + Math.random() * (maxS - minS)) * 1000;
+        self.timers.push(setTimeout(function () {
           if (!self.on) return;
-          var s = self.ctx.createBufferSource(); s.buffer = buf;
-          var g = self.ctx.createGain(); g.gain.value = 0.35; s.connect(g); g.connect(self.ctx.destination);
-          s.start(0);
-        }).catch(function () {});
-      setTimeout(function () { self.creak(); }, 14000 + Math.random() * 18000);
+          var list = self.files[kind];
+          var f = list[Math.floor(Math.random() * list.length)];
+          self.play(f, gain * (0.7 + Math.random() * 0.5));
+          next();
+        }, t));
+      };
+      next();
     },
     start: function () {
-      this.init(); this.on = true;
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-      if (this.gain) this.gain.gain.setTargetAtTime(0.16, this.ctx.currentTime, 0.6);
-      var m = document.querySelector('.mute'); if (m) m.textContent = '◉';
+      this.init();
+      if (!this.ctx) return;
+      this.on = true;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.master.gain.setTargetAtTime(0.9, this.ctx.currentTime, 1.2);
+      if (!this.started) {
+        this.started = true;
+        this.loopBed();
+        this.schedule('whisper', 9, 22, 0.30);
+        this.schedule('breath', 14, 30, 0.34);
+        this.schedule('knock', 22, 48, 0.42);
+        this.schedule('laugh', 38, 80, 0.30);
+        this.schedule('scream', 55, 120, 0.34);
+      }
+      var m = document.querySelector('.mute');
+      if (m) m.innerHTML = '<span>◉</span> الصوت شغال';
     },
     stop: function () {
       this.on = false;
-      if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.3);
-      var m = document.querySelector('.mute'); if (m) m.textContent = '◌';
+      if (this.master && this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.4);
+      var m = document.querySelector('.mute');
+      if (m) m.innerHTML = '<span>◌</span> الصوت مقفول';
     },
     toggle: function () { this.on ? this.stop() : this.start(); }
   };
@@ -76,6 +117,12 @@
 
   var mute = document.querySelector('.mute');
   if (mute) mute.addEventListener('click', function () { audio.toggle(); });
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function once() {
+      if (!audio.on) audio.start();
+      document.removeEventListener(ev, once);
+    }, { once: true, passive: true });
+  });
 
   /* ---------- dust ---------- */
   (function dust() {
@@ -231,13 +278,14 @@
   /* ---------- catalogue ---------- */
   var grid = document.getElementById('cat-grid');
   if (grid && window.BNL_DATA_URL) {
-    var state = { q: '', genre: 'all', sort: 'new', shown: 0, page: 60, items: [] };
+    var REGIONS = ['عربي','آسيوي','أوروبي','أسباني ولاتيني','إنجليزي'];
+    var state = { q: '', genre: 'all', region: 'all', sort: 'new', shown: 0, page: 60, items: [] };
     var chips = document.querySelectorAll('.chip[data-f]');
     var countEl = document.getElementById('cat-count');
     var moreBtn = document.getElementById('cat-more');
     var searchEl = document.getElementById('cat-search');
     var params = new URLSearchParams(location.search);
-    if (params.get('g')) state.genre = params.get('g');
+    if (params.get('g')) { var g = params.get('g'); if (REGIONS.indexOf(g) > -1) state.region = g; else state.genre = g; }
     if (params.get('q')) state.q = params.get('q');
 
     function card(f) {
@@ -252,6 +300,7 @@
     function render(reset) {
       var list = state.items.filter(function (f) {
         if (state.genre !== 'all' && f[1].indexOf(state.genre) < 0) return false;
+        if (state.region !== 'all' && f[9] !== state.region) return false;
         if (state.q) {
           var q = state.q.toLowerCase();
           if ((f[3] + ' ' + f[8]).toLowerCase().indexOf(q) < 0) return false;
@@ -272,7 +321,7 @@
     }
     fetch(window.BNL_DATA_URL).then(function (r) { return r.json(); }).then(function (d) {
       state.items = d;
-      chips.forEach(function (c) { if (c.dataset.v === state.genre) { chips.forEach(function (x) { x.classList.remove('is-on'); }); c.classList.add('is-on'); } });
+      chips.forEach(function (c) { var k = c.dataset.f, v = c.dataset.v; if ((k === 'genre' && v === state.genre) || (k === 'region' && v === state.region)) { document.querySelectorAll('.chip[data-f="' + k + '"]').forEach(function (x) { x.classList.remove('is-on'); }); c.classList.add('is-on'); } });
       if (searchEl && state.q) searchEl.value = state.q;
       render(true);
     }).catch(function () {});
